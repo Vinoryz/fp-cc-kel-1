@@ -1,0 +1,2 @@
+| tanggal | siapa | perintah | alasan |
+|---|---|---|---|
