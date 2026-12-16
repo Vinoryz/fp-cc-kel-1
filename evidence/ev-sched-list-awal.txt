@@ -1,0 +1,6 @@
+mode      shadow   (cluster.conf SCHED_MODE: off | shadow | active)
+default   spread   (SCHED_DEFAULT; 'builtin' = most free RAM)
+timeout   5s
+plug-ins in /etc/lab/scheduler.d:
+  firstfit     /etc/lab/scheduler.d/firstfit.sh
+  spread       /etc/lab/scheduler.d/spread.sh
