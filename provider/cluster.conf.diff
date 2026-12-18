@@ -1,0 +1,19 @@
+--- cluster.conf.orig	2026-12-13 07:06:32.164832163 +0000
++++ cluster.conf	2026-12-13 07:06:32.176832258 +0000
+@@ -39,14 +39,14 @@
+ TENANT_MTU=1500
+ API_PORT=8080                   # hub join/state API + image server
+ POLL=10                         # spoke agent poll interval (s); NotReady after 3 misses
+-HUB_SCHEDULABLE=no             # hub also runs tenant guests
++HUB_SCHEDULABLE=no
+ 
+ # ---- tenant guests
+ # Each tenant has a subnet (hubctl tenant add NAME VNI [SUBNET]; VNI 1-254 defaults to
+ # 192.168.<VNI>.0/24). The hub allocates every guest's address from it (.10 upward;
+ # .1 = gateway on the hub, .2-.9 reserved) and hands it over in a cloud-init seed ISO.
+ GUEST_PASSWORD=vdclab           # console password of the image's default user (ubuntu, cirros, ...)
+-GUEST_SSH_PASSWORD=no           # yes = that password also works over SSH (cloud-init images; guests
++GUEST_SSH_PASSWORD=no
+                                 # are reachable from campus, so keep it 'no' and use hubctl key add)
+ GUEST_NET=dhcp                  # cloud-init guests get their reserved address from the hub's DHCP;
+                                 # static = written into the seed instead (netplan images only)
