@@ -150,4 +150,7 @@ Only reboot when the team agrees, and preferably with someone in the lab. If the
 
 | Date | Procedure | Done by (not the author) | Result | What was unclear / fixed |
 |---|---|---|---|---|
-| | | | | |
+| 2026-12-18 | D | Romeo | NotReady ~50 s after Wi-Fi off; stayed NotReady after Wi-Fi back; Ready 17:06 only after `boot`; VM cs-1 restarted with the spoke | added: run `boot` after network returns; VMs restart with spoke |
+| 2026-12-18 | B | Romeo | hv201 and host 2 removed from both lists | — |
+| 2026-12-18 | A | Romeo | rejoined; spoke came back as hv202, Ready | added: re-added laptop gets new spoke names |
+| 2026-12-18 | C | Romeo | tenant rbtest created, admin saw quota, deleted | — |
