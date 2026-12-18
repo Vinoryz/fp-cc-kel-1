@@ -1,0 +1,48 @@
+{
+  "since": "2026-12-18T00:00:00Z",
+  "until": "2026-12-18T11:49:26Z",
+  "lines": [
+    {
+      "metric": "container-vcpu",
+      "label": "Container vCPU-hours",
+      "unit": "vCPU-hour",
+      "tenant": "pelanggan1",
+      "vm": "ctr:web",
+      "quantity": 0.7917,
+      "cost": 0.0079
+    },
+    {
+      "metric": "vm-hours",
+      "label": "VM-hours",
+      "unit": "VM-hour",
+      "tenant": "pelanggan1",
+      "vm": "ctr-pelangga-1",
+      "quantity": 1.6667,
+      "cost": 0.0
+    }
+  ],
+  "metrics": [
+    {
+      "metric": "container-vcpu",
+      "label": "Container vCPU-hours",
+      "unit": "vCPU-hour",
+      "quantity": 0.7917,
+      "cost": 0.0079
+    },
+    {
+      "metric": "vm-hours",
+      "label": "VM-hours",
+      "unit": "VM-hour",
+      "quantity": 1.6667,
+      "cost": 0.0
+    }
+  ],
+  "days": [
+    {
+      "date": "2026-12-18",
+      "cost": 0.0079
+    }
+  ],
+  "total_cost": 0.0079,
+  "rate_per_hour": 0.005
+}
