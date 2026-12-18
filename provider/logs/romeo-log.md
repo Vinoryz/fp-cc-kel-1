@@ -1,0 +1,53 @@
+| 2026-12-13 15:22 | Romeo | cluster.sh list | cek cluster | 
+| 2026-12-13 15:24 | Romeo | cluster.sh list | tes log |
+| 2026-12-13 15:40 | Romeo | cluster.sh  | tes log |
+| 2026-12-13 15:51 | Romeo | cluster.sh list | tes log |
+| 2026-12-13 16:48 | Romeo | cluster.sh edge | tes log |
+| 2026-12-13 16:51 | Romeo | cluster.sh  | tes log |
+| 2026-12-13 16:51 | Romeo | cluster.sh list | tes log |
+| 2026-12-13 16:52 | Romeo | cluster.sh net-up | tes log |
+| 2026-12-13 16:52 | Romeo | cluster.sh list | tes log |
+| 2026-12-13 16:52 | Romeo | cluster.sh stop all | tes log |
+| 2026-12-13 16:52 | Romeo | cluster.sh  | tes log |
+| 2026-12-13 16:53 | Romeo | cluster.sh status | tes log |
+| 2026-12-13 16:53 | Romeo | cluster.sh edge status | tes log |
+| 2026-12-13 16:53 | Romeo | cluster.sh  | tes log |
+| 2026-12-13 17:01 | Romeo | cluster.sh list | tes log |
+| 2026-12-13 17:01 | Romeo | cluster.sh hubctl | tes log |
+| 2026-12-13 17:01 | Romeo | cluster.sh hubctl nodes | tes log |
+| 2026-12-13 17:01 | Romeo | cluster.sh lsit | tes log |
+| 2026-12-13 17:01 | Romeo | cluster.sh list | tes log |
+| 2026-12-13 17:01 | Romeo | cluster.sh  | tes log |
+| 2026-12-13 17:02 | Romeo | cluster.sh stop hv201 | tes log |
+| 2026-12-13 17:02 | Romeo | cluster.sh start hv201 | tes log |
+| 2026-12-13 17:03 | Romeo | cluster.sh lsit | tes log |
+| 2026-12-13 17:03 | Romeo | cluster.sh list | tes log |
+| 2026-12-13 17:04 | Romeo | cluster.sh host show | tes log |
+| 2026-12-17 12:49 | Romeo | cluster.sh  | - |
+| 2026-12-17 12:49 | Romeo | cluster.sh autostart status | - |
+| 2026-12-17 12:49 | Romeo | cluster.sh list | - |
+| 2026-12-17 12:50 | Romeo | cluster.sh boot | - |
+| 2026-12-17 12:50 | Romeo | cluster.sh list | - |
+| 2026-12-17 12:50 | Romeo | cluster.sh shutdown | - |
+| 2026-12-17 12:50 | Romeo | cluster.sh  | - |
+| 2026-12-17 12:50 | Romeo | cluster.sh list | - |
+| 2026-12-17 12:52 | Romeo | cluster.sh list | - |
+| 2026-12-17 12:52 | Romeo | cluster.sh boot | - |
+| 2026-12-17 13:19 | Romeo | cluster.sh  | - |
+| 2026-12-17 13:19 | Romeo | cluster.sh spoke add | - |
+| 2026-12-17 13:20 | Romeo | cluster.sh list | - |
+| 2026-12-17 13:29 | Romeo | cluster.sh list | - |
+| 2026-12-17 14:01 | Romeo | cluster.sh  | - |
+| 2026-12-17 14:01 | Romeo | cluster.sh boot | - |
+| 2026-12-17 14:01 | Romeo | cluster.sh  | - |
+| 2026-12-17 14:01 | Romeo | cluster.sh shutdown | - |
+| 2026-12-17 14:02 | Romeo | cluster.sh boot | - |
+| 2026-12-18 15:38 | Romeo | cluster.sh  | - |
+| 2026-12-18 15:43 | Romeo | cluster.sh list | - |
+| 2026-12-18 15:43 | Romeo | cluster.sh autostart status | - |
+| 2026-12-18 15:43 | Romeo | cluster.sh shutdown | - |
+| 2026-12-18 15:43 | Romeo | cluster.sh boot | - |
+| 2026-12-18 15:43 | Romeo | cluster.sh list | - |
+| 2026-12-18 15:45 | Romeo | cluster.sh lsit | - |
+| 2026-12-18 15:45 | Romeo | cluster.sh list | - |
+| 2026-12-18 15:49 | Romeo | cluster.sh list | - |
