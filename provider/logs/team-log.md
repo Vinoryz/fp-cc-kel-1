@@ -94,3 +94,39 @@
 | 2026-12-18 08:44 | Romeo | cluster.sh host remote list | - |
 | 2026-12-18 08:44 | Romeo | cluster.sh hubctl vms | - |
 | 2026-12-18 09:13 | Romeo | cluster.sh hubctl vms | - |
+| 2026-12-18 09:46 | Romeo | cluster.sh list | - |
+| 2026-12-18 09:47 | Romeo | cluster.sh list | - |
+| 2026-12-18 09:47 | Romeo | cluster.sh list | - |
+| 2026-12-18 09:49 | Romeo | cluster.sh hubctl vms | - |
+| 2026-12-18 09:57 | Romeo | cluster.sh list | - |
+| 2026-12-18 09:59 | Romeo | cluster.sh list | - |
+| 2026-12-18 10:05 | Romeo | cluster.sh host show | - |
+| 2026-12-18 10:05 | Romeo | cluster.sh  | - |
+| 2026-12-18 10:05 | Romeo | cluster.sh hubctl | - |
+| 2026-12-18 10:06 | Romeo | cluster.sh hubctl nodes | - |
+| 2026-12-18 10:13 | Romeo | cluster.sh hubctl vms | - |
+| 2026-12-18 10:24 | Romeo | cluster.sh hubctl remote list | - |
+| 2026-12-18 10:24 | Romeo | cluster.sh hubctl remote list | - |
+| 2026-12-18 10:24 | Romeo | cluster.sh host remote list | - |
+| 2026-12-18 10:24 | Romeo | cluster.sh host remote del 3 | uji runbook B |
+| 2026-12-18 10:24 | Romeo | cluster.sh hubctl nodes | - |
+| 2026-12-18 10:24 | Romeo | cluster.sh host remote list | - |
+| 2026-12-18 10:26 | Romeo | cluster.sh host export vdc-host-pc3.tar --remote 3 | uji runbook A |
+| 2026-12-18 10:31 | Ronaldo | cluster.sh host export vdc-host-pc3.tar --remote 3 | uji runbook A |
+| 2026-12-18 10:40 | Ronaldo | cluster.sh host remote list | - |
+| 2026-12-18 10:53 | Ronaldo | cluster.sh host show | - |
+| 2026-12-18 10:53 | Ronaldo | cluster.sh host remote list | - |
+| 2026-12-18 10:57 | Ronaldo | cluster.sh host export vdc-host-pc3.tar --remote 3 | bundle baru host 3 |
+| 2026-12-18 11:04 | Romeo | cluster.sh host remote list | - |
+| 2026-12-18 11:04 | Romeo | cluster.sh hubctl nodes | - |
+| 2026-12-18 11:05 | Rayhan | cluster.sh edge down | R2: izinkan WiFi kampus untuk uji D2 |
+| 2026-12-18 11:05 | Rayhan | cluster.sh edge up | R2: izinkan WiFi kampus untuk uji D2 |
+| 2026-12-18 11:08 | Rayhan | sed cluster.conf EDGE_ALLOW +WiFi kampus /18 | D2 gagal P4: WiFi belum diizinkan |
+| 2026-12-18 11:22 | Rayhan | cluster.sh edge down | R2: fix mistype - izinkan WiFi kampus untuk uji D2 |
+| 2026-12-18 11:23 | Rayhan | cluster.sh edge up | R2: fix mistype - izinkan WiFi kampus untuk uji D2 |
+| 2026-12-18 11:23 | Rayhan | sed cluster.conf EDGE_ALLOW +WiFi kampus /18 | D2 gagal P4: WiFi belum diizinkan - fix mistype |
+| 2026-12-18 11:54 | Romeo | portal: onboard tenant rbtest, login rbtest-admin, hapus rbtest | uji runbook C |
+| 2026-12-18 12:09 | Sasuke | cluster.sh cloud status | - |
+| 2026-12-18 12:10 | Sasuke | cluster.sh hubctl place --mem 1024 --tenant uji --explain | - |
+| 2026-12-18 12:15 | Sasuke | portal: onboard pelanggan1 | D2, uji runbook C |
+| 2026-12-18 12:18 | Sasuke | D2 lulus | acceptance test pelanggan1 |
