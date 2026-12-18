@@ -100,8 +100,12 @@ Target: the SaaS is answering again within 5 minutes.
    - If replicas were lost: `paas heal saas`, or rerun the IaC from `paas/iac`: `python3 vdc.py apply -y -f tenant.yaml && ansible-playbook site.yml`.
    - Test from a campus PC: `curl http://<lab-pc>:47100/health`.
 3. **Decide about the laptop:**
-   - **It comes back** (woke up, network returned): autostart brings the spokes back. Wait for `hubctl nodes` to show Ready.
-     - Check `hubctl vms` to see whether the VMs that were on its spokes restarted. (To confirm: the 17 Dec test ended before the spoke came back.) If they didn't, delete and recreate them: from the portal for tenant VMs, or by rerunning the IaC for PaaS.
+   - **It comes back** (woke up, network returned): the spokes do **not** rejoin by themselves. Tested 18 Dec: NotReady about 50 s after Wi-Fi went off, and still NotReady after Wi-Fi returned. On the laptop, run:
+     ```bash
+     cd ~/vdc-cluster && sudo ./cluster.sh boot
+     ```
+     Then check `hubctl nodes` on the lab PC until the spokes show Ready.
+     - VMs on those spokes start again by themselves once the spoke is Ready. Tested 18 Dec: `cs-1` went from `unknown` to `running` at the same moment hv201 went Ready. Confirm with `hubctl vms`. Containers and replicas still go through `paas heal` or the IaC if the PaaS has already replaced them elsewhere.
      - Then run `provider/scale-down.sh` to remove empty container hosts.
    - **It won't come back:**
      ```bash
