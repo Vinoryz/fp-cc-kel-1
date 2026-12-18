@@ -1,0 +1,70 @@
+{
+  "tenant": "pelanggan1",
+  "collected_at": "2026-12-18 18:43:06 WIB",
+  "source": "API pelanggan lewat portal (lampiran d2-collect.sh)",
+  "kit_usage": {
+    "since": "2026-12-18T00:00:00Z",
+    "until": "2026-12-18T11:43:05.854851Z",
+    "lines": [
+      {
+        "tenant": "pelanggan1",
+        "vm": "ctr-pelangga-1",
+        "flavor": "medium",
+        "vm_hours": 1.5,
+        "vcpu_hours": 3.0,
+        "ram_gb_hours": 1.5,
+        "cost": 0.03
+      }
+    ],
+    "total_cost": 0.03
+  },
+  "meter_usage": {
+    "since": "2026-12-18T00:00:00Z",
+    "until": "2026-12-18T11:43:06Z",
+    "lines": [
+      {
+        "metric": "container-vcpu",
+        "label": "Container vCPU-hours",
+        "unit": "vCPU-hour",
+        "tenant": "pelanggan1",
+        "vm": "ctr:web",
+        "quantity": 0.7083,
+        "cost": 0.0071
+      },
+      {
+        "metric": "vm-hours",
+        "label": "VM-hours",
+        "unit": "VM-hour",
+        "tenant": "pelanggan1",
+        "vm": "ctr-pelangga-1",
+        "quantity": 1.5,
+        "cost": 0.0
+      }
+    ],
+    "metrics": [
+      {
+        "metric": "container-vcpu",
+        "label": "Container vCPU-hours",
+        "unit": "vCPU-hour",
+        "quantity": 0.7083,
+        "cost": 0.0071
+      },
+      {
+        "metric": "vm-hours",
+        "label": "VM-hours",
+        "unit": "VM-hour",
+        "quantity": 1.5,
+        "cost": 0.0
+      }
+    ],
+    "days": [
+      {
+        "date": "2026-12-18",
+        "cost": 0.0071
+      }
+    ],
+    "total_cost": 0.0071,
+    "rate_per_hour": 0.005
+  },
+  "total_cost": 0.0371
+}

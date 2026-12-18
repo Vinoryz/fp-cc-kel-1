@@ -1,0 +1,115 @@
+{
+  "collected_at": "2026-12-18 18:43:06 WIB",
+  "container": [
+    {
+      "tenant": "pelanggan1",
+      "name": "web",
+      "host": "ctr-pelangga-1",
+      "image": "nginx:alpine",
+      "command": [],
+      "cpus": 0.5,
+      "mem_mb": 256,
+      "env": {},
+      "ports": [
+        {
+          "port": 80,
+          "protocol": "tcp",
+          "host_port": 20000,
+          "campus_port": 47001,
+          "connect": "<lab-pc>:47001"
+        }
+      ],
+      "expose": "ports",
+      "address": "<ip>",
+      "floating_ip": null,
+      "status": "running",
+      "error": null,
+      "created": "2026-12-18T10:11:51Z",
+      "state": "running",
+      "state_detail": "Up About an hour"
+    }
+  ],
+  "container_host": [
+    {
+      "name": "ctr-pelangga-1",
+      "tenant": "pelanggan1",
+      "ip": "<ip>",
+      "flavor": "medium",
+      "vcpus": 2,
+      "mem_mb": 1024,
+      "free_mb": 512,
+      "status": "ready",
+      "error": null,
+      "created": "2026-12-18T10:11:53Z",
+      "containers": [
+        "web"
+      ],
+      "stacks": []
+    }
+  ],
+  "container_jobs": [
+    {
+      "id": "container-create-8c395a9abd3f",
+      "tenant": "pelanggan1",
+      "username": "pel1-admin",
+      "kind": "container-create",
+      "target": "web",
+      "state": "finished",
+      "log": [
+        "2026-12-18T10:11:51Z adding the add-on's SSH key to the tenant (POST /tenant/keys): new VMs accept it",
+        "2026-12-18T10:11:52Z new container host ctr-pelangga-1: POST /tenant/vms flavor medium, image alpine",
+        "2026-12-18T10:11:54Z waiting for job vm-create-37b17668f2ea",
+        "2026-12-18T10:12:34Z ctr-pelangga-1 (<ip>): waiting for SSH as alpine",
+        "2026-12-18T10:12:59Z ctr-pelangga-1: installing vdc-host and Docker (host-setup.sh)",
+        "2026-12-18T10:14:12Z ctr-pelangga-1: installing docker and docker compose (apk)",
+        "2026-12-18T10:14:12Z ctr-pelangga-1: ok docker 28.3.3",
+        "2026-12-18T10:14:12Z ctr-pelangga-1$ doas -n /usr/local/bin/vdc-host run --name web --label vdc.managed=1 --label vdc.tenant=pelanggan1 --restart unless-stopped --cpus 0.5 --memory 256m -p 20000:80/tcp nginx:alpine",
+        "2026-12-18T10:14:33Z campus port <lab-pc>:47001 -> ctr-pelangga-1:20000 -> container :80"
+      ],
+      "error": null,
+      "created": "2026-12-18T10:11:51Z",
+      "ended": "2026-12-18T10:14:33Z",
+      "status_url": "/addon/containers/jobs/container-create-8c395a9abd3f"
+    }
+  ],
+  "vm_jobs": [
+    {
+      "id": "vm-create-37b17668f2ea",
+      "kind": "vm.create",
+      "target": "ctr-pelangga-1",
+      "tenant": "pelanggan1",
+      "username": "pel1-admin",
+      "state": "finished",
+      "created": "2026-12-18T10:11:53.750949Z",
+      "ended": "2026-12-18T10:12:28.439536Z",
+      "result": {
+        "name": "ctr-pelangga-1",
+        "tenant": "pelanggan1",
+        "node": "hv202",
+        "image": "alpine",
+        "ip": "<ip>",
+        "mac": "52:54:01:27:b7:e1",
+        "mem_mb": 1024,
+        "cpus": 2,
+        "placement": {
+          "policy": "perlaptop",
+          "mode": "active",
+          "by": "plugin",
+          "fallback": null
+        }
+      },
+      "error": null
+    }
+  ],
+  "campus_ports": [
+    {
+      "campus_port": 47001,
+      "protocol": "tcp",
+      "tenant": "pelanggan1",
+      "target": "ctr-pelangga-1",
+      "address": "<ip>",
+      "port": 20000,
+      "connect": "<lab-pc>:47001"
+    }
+  ]
+}
