@@ -1,0 +1,10 @@
+[Unit]
+Description=vdc_meter.py
+After=network-online.target
+[Service]
+User=kel-1-naruto
+WorkingDirectory=/opt/fp-kel-1/cloud2023/vdc-portal
+ExecStart=/usr/bin/python3 vdc_meter.py -c /opt/fp-kel-1/fp-cc-kel-1/provider/metrics.json --user meter --password-file /etc/vdc-meter.pass
+Restart=always
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,15 @@
+POLICY perlaptop
+MODE shadow
+BUILTIN hv601
+PLUGIN /etc/lab/scheduler.d/perlaptop.sh
+CHOICE hv601
+RANK hv601 61.6 mem=22 cpu=50 steal=85 psi=90 spread=100 anchor=50
+RANK hv602 61.6 mem=22 cpu=50 steal=85 psi=90 spread=100 anchor=50
+RANK hv101 43.4 mem=9 cpu=50 steal=85 psi=90 spread=20 anchor=50
+SKIP hv201 kit: not_ready_seen_263305s_ago
+SKIP hv401 kit: not_ready_seen_167181s_ago
+SKIP hv402 kit: not_ready_seen_167181s_ago
+SKIP hv501 kit: not_ready_seen_31798s_ago
+SKIP hv502 kit: not_ready_seen_31798s_ago
+SKIP hv301 kit: not_ready_seen_263308s_ago
+PLACE hv601 builtin

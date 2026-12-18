@@ -5,7 +5,7 @@ After=network-online.target
 [Service]
 User=kel-1-naruto
 WorkingDirectory=/opt/fp-kel-1/cloud2023/vdc-containers
-ExecStart=/usr/bin/python3 vdc_containers.py --api http://127.0.0.1:36100 --host-image alpine --host-flavor medium --max-hosts 4
+ExecStart=/usr/bin/python3 vdc_containers.py --api http://127.0.0.1:36100 --host-image alpine --host-flavor medium --max-hosts 6
 Restart=always
 
 [Install]
