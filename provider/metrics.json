@@ -1,0 +1,17 @@
+{
+  "api": "http://127.0.0.1:36100",
+  "interval_minutes": 5,
+  "db": "state/meter.db",
+  "metrics": [
+    {"name": "vm-hours", "label": "VM-hours", "description": "jam VM running (harga 0: VM sudah ditagih kit per flavor)",
+     "source": "vm", "value": "count", "when": "running", "kind": "gauge", "per": "hour", "unit": "VM-hour", "price": 0},
+    {"name": "container-vcpu", "label": "Container vCPU-hours", "description": "vCPU tiap container running (vdc-containers)",
+     "source": "command", "command": "VDC_CONTAINERS=http://127.0.0.1:8091 python3 /opt/fp-kel-1/cloud2023/vdc-containers/examples/containers.py cpus",
+     "kind": "gauge", "per": "hour", "unit": "vCPU-hour", "price": 0.01},
+    {"name": "tunnel-hours", "label": "Tunnel-hours", "description": "tiap Cloudflare tunnel yang terbuka",
+     "source": "tunnels", "kind": "gauge", "per": "hour", "unit": "tunnel-hour", "price": 0.01},
+    {"name": "app-hours", "label": "PaaS app-hours", "description": "tiap aplikasi PaaS yang router-nya running (Fase 7)",
+     "source": "command", "command": "VDC_CONTAINERS=http://127.0.0.1:8091 python3 /opt/fp-kel-1/fp-cc-kel-1/provider/meter/paas_apps.py apps",
+     "kind": "gauge", "per": "hour", "unit": "app-hour", "price": 0.005, "enabled": false}
+  ]
+}
