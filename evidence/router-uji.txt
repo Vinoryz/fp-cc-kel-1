@@ -1,0 +1,7 @@
+== Fase 6 uji router (tenant uji) 2026-12-19 20:25:53
+pembagian beban: 20/20 HTTP 200; coba-1=11, coba-2=9 request
+failover: coba-1 dihapus tanpa update -> 10/10 HTTP 200; setelah update hanya coba-2 -> 5/5 HTTP 200
+campus port tetap 47100 setelah router dibuat ulang (router.py versi C, tanpa exec)
+replika  coba-2       running   ctr-uji-1  <ip>:20002
+router   coba-rt      running   ctr-uji-1  <lab-pc>:47100
+requests: 6

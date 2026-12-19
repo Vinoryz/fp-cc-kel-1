@@ -5,6 +5,12 @@ Router = container <app>-rt (nginx:alpine, 64 MB, expose internal) di depan repl
 (port 8000). Campus port tetap (mulai 47100) dipesan lewat POST $API/tenant/ports.
 Hanya pustaka standar Python.
 
+VERSI TANPA EXEC (pilihan C): vdc-host di kit menolak `exec` dengan argumen (bug need() baris 24),
+jadi router.py tidak memakai exec sama sekali:
+  - konfigurasi baru = container router DIBUAT ULANG dengan konfigurasi di env (jeda beberapa detik),
+    lalu campus port yang sama dipesan ulang bila targetnya berubah;
+  - penghitung request dibaca lewat HTTP http://<lab-pc>:<campus port>/nginx_status (stub_status, allow all).
+
 Dipakai CLI paas (R3 Sasuke):
     import router
     config = router.nginx_config(replicas)      # replicas: container dari GET $ADDON (atau "ip:port")
@@ -129,24 +135,80 @@ def nginx_config(replicas, port=None):
         return f.read().replace("{{SERVERS}}", "\n".join(lines))
 
 
-def exec_in(name, command, tok):
-    r = call("POST", f"{ADDON}/{name}/exec", tok, {"command": command}, timeout=60)
-    return r.get("exit_code"), r.get("output", "")
+def _boot_command():
+    """Perintah container router: tulis app.conf dari env NGINX_CONF, uji, jalankan nginx."""
+    return ["sh", "-c",
+            f"rm -f {CONF_DIR}/default.conf; echo \"$NGINX_CONF\" | base64 -d > {CONF_DIR}/{CONF} "
+            f"&& nginx -t && exec nginx -g 'daemon off;'"]
+
+
+def _router_body(app, config):
+    return {"name": f"{app}-rt", "image": "nginx:alpine", "ports": [80], "expose": "internal",
+            "mem_mb": ROUTER_MEM, "cpus": 0.25,
+            "env": {"NGINX_CONF": base64.b64encode(config.encode()).decode()},
+            "command": _boot_command()}
+
+
+def _wait_running(name, tok, timeout=120):
+    end = time.time() + timeout
+    while time.time() < end:
+        c = get(name, tok)
+        if c and c.get("status") == "running":
+            return c
+        if c and c.get("status") == "error":
+            raise RouterError(f"{name} error: {c.get('error')}")
+        time.sleep(2)
+    raise RouterError(f"{name} belum running setelah {timeout} detik")
+
+
+def _wait_gone(name, tok, timeout=120):
+    """DELETE add-on selesai lebih dulu daripada catatannya hilang: tunggu sampai GET menjawab 404."""
+    end = time.time() + timeout
+    while time.time() < end:
+        if get(name, tok) is None:
+            return
+        time.sleep(2)
+    raise RouterError(f"{name} belum terhapus setelah {timeout} detik")
+
+
+def _stale_campus_ports(tok):
+    """Campus port milik tenant yang targetnya sudah tidak dipakai container mana pun (router lama)."""
+    used = {(c.get("host"), p.get("host_port")) for c in containers(tok) for p in (c.get("ports") or [])}
+    return sorted(_campus(e) for e in tenant_ports(tok)
+                  if (e.get("target"), e.get("port")) not in used and _campus(e))
+
+
+def _bind_port(rt, tok, cp=None):
+    """Pastikan campus port menunjuk ke router `rt`. Pakai `cp` (atau port basi terkecil) bila ada."""
+    if cp is None:
+        stale = _stale_campus_ports(tok)
+        cp = stale[0] if stale else None
+    if cp is not None:
+        try:
+            call("DELETE", f"{API}/tenant/ports/{cp}", tok)
+        except RouterError:
+            pass
+        return reserve_port(rt["host"], rt["ports"][0]["host_port"], tok, first=cp)
+    return reserve_port(rt["host"], rt["ports"][0]["host_port"], tok)
 
 
 def apply(app, config, tok):
-    """Tulis config ke <app>-rt lewat exec: nginx -t dulu, reload; rusak -> yang lama dipulihkan.
-    exec selalu HTTP 200, jadi exit_code diperiksa."""
-    b64 = base64.b64encode(config.encode()).decode()
-    script = (f"cd {CONF_DIR} && rm -f default.conf; "
-              f"if [ -f {CONF} ]; then cp {CONF} {CONF}.bak; else rm -f {CONF}.bak; fi; "
-              f"echo {b64} | base64 -d > {CONF} && nginx -t && nginx -s reload && echo RELOAD-OK "
-              f"|| {{ if [ -f {CONF}.bak ]; then cp {CONF}.bak {CONF}; else rm -f {CONF}; fi; "
-              f"nginx -s reload; echo CONFIG-INVALID; exit 1; }}")
-    code, out = exec_in(f"{app}-rt", ["sh", "-c", script], tok)
-    if code != 0 or "RELOAD-OK" not in out:
-        raise RouterError(f"apply {app}-rt gagal (exit {code}): {out.strip()[-500:]}")
-    return out
+    """Pasang config ke <app>-rt TANPA exec: buat ulang container router dengan config baru,
+    lalu pastikan campus port yang sama menunjuk ke router baru. Jeda layanan beberapa detik."""
+    name = f"{app}-rt"
+    old_rt, old_entry = port_of_router(app, tok)
+    cp = _campus(old_entry) if old_entry else None
+    if old_rt:
+        wait_job(call("DELETE", f"{ADDON}/{name}", tok), tok)
+        _wait_gone(name, tok)
+    wait_job(call("POST", ADDON, tok, _router_body(app, config)), tok)
+    rt = _wait_running(name, tok)
+    _, entry = port_of_router(app, tok)
+    if not entry:                                  # target berubah (host / host_port baru)
+        entry = _bind_port(rt, tok, cp)
+    if cp and _campus(entry) != cp:
+        print(f"PERINGATAN: campus port berubah {cp} -> {_campus(entry)}", file=sys.stderr)
+    return rt
 
 
 # ---------------- campus port ----------------
@@ -194,23 +256,14 @@ def create_router(app, tok, port=None):
     name = f"{app}-rt"
     rt = get(name, tok)
     if not rt:
-        conf = nginx_config(replicas_of(app, tok), port)
-        boot = (f"rm -f {CONF_DIR}/default.conf; "
-                f"[ -f {CONF_DIR}/{CONF} ] || echo \"$NGINX_CONF\" | base64 -d > {CONF_DIR}/{CONF}; "
-                f"exec nginx -g 'daemon off;'")
-        body = {"name": name, "image": "nginx:alpine", "ports": [80], "expose": "internal",
-                "mem_mb": ROUTER_MEM, "cpus": 0.25,
-                "env": {"NGINX_CONF": base64.b64encode(conf.encode()).decode()},
-                "command": ["sh", "-c", boot]}
         print(f"membuat {name} (beberapa menit bila perlu container host baru)...")
-        wait_job(call("POST", ADDON, tok, body), tok)
-        rt = get(name, tok)
+        wait_job(call("POST", ADDON, tok, _router_body(app, nginx_config(replicas_of(app, tok), port))), tok)
+        rt = _wait_running(name, tok)
     else:
         print(f"{name} sudah ada")
     _, entry = port_of_router(app, tok)
     if not entry:
-        hp = rt["ports"][0]["host_port"]
-        entry = reserve_port(rt["host"], hp, tok)
+        entry = _bind_port(rt, tok)
         print(f"campus port dipesan: {_campus(entry)}")
     return rt
 
@@ -222,13 +275,24 @@ def update_upstream(app, tok, port=None):
     return reps
 
 
-def read_requests(app, tok):
-    """Total request sejak router dibuat (angka ke-3 di baris ke-3 /nginx_status)."""
-    code, out = exec_in(f"{app}-rt", ["wget", "-qO-", "http://127.0.0.1/nginx_status"], tok)
+def status_url(app, tok):
+    _, entry = port_of_router(app, tok)
+    if not entry:
+        raise RouterError(f"{app}-rt belum punya campus port")
+    lab = urllib.parse.urlsplit(API).hostname
+    return f"http://{lab}:{_campus(entry)}/nginx_status"
+
+
+def read_requests(app, tok, url=None):
+    """Total request sejak router dibuat, lewat HTTP campus port (tanpa exec).
+    Kembali ke 0 setiap router dibuat ulang (apply)."""
+    url = url or status_url(app, tok)
     try:
+        with urllib.request.urlopen(url, timeout=10) as r:
+            out = r.read().decode()
         return int(out.splitlines()[2].split()[2])
-    except (IndexError, ValueError):
-        raise RouterError(f"tidak bisa membaca /nginx_status (exit {code}): {out.strip()[-300:]}")
+    except (OSError, IndexError, ValueError) as e:
+        raise RouterError(f"tidak bisa membaca {url}: {e}")
 
 
 def show(app, tok, port=None):
