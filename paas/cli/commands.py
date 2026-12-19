@@ -1,4 +1,3 @@
-
 import json
 import re
 
@@ -18,7 +17,6 @@ from .replicas import (
 from .router import (
     ensure_router,
     release_campus_port,
-    get_port_reservations,
 )
 
 
@@ -85,12 +83,12 @@ def get_container_list(token):
 def reconstruct_state(state, token):
     """
     Merekonstruksi daftar aplikasi dari container yang ada.
-    Informasi image, environment, router, dan campus port
-    diambil dari VDC API dan Addon API.
+    Informasi router dan campus port diperoleh melalui modul R5.
     """
+    from .router import _get_r5_router_module
 
+    r5 = _get_r5_router_module()
     containers = get_container_list(token)
-    reservations = get_port_reservations(token)
 
     grouped = {}
 
@@ -140,45 +138,10 @@ def reconstruct_state(state, token):
             app_state.get("env", {}),
         )
 
-        # Reset informasi router dan campus port sebelum rekonstruksi.
-        app_state["campus_port"] = None
-        app_state["router_host"] = None
-        app_state["router_host_port"] = None
+        router, entry = r5.port_of_router(app, token)
 
-        router = container_exists(f"{app}-rt", token)
-
-        if router:
-            ports = router.get("ports") or []
-            router_host = router.get("host")
-
-            app_state["router_host"] = router_host
-
-            if ports:
-                host_port = ports[0].get("host_port")
-
-                if host_port is not None:
-                    host_port = int(host_port)
-                    app_state["router_host_port"] = host_port
-
-                    # Cocokkan reservasi berdasarkan host dan port router.
-                    matching_reservations = [
-                        item
-                        for item in reservations
-                        if isinstance(item, dict)
-                        and item.get("target") == router_host
-                        and int(item.get("port", -1)) == host_port
-                    ]
-
-                    if len(matching_reservations) > 1:
-                        raise RuntimeError(
-                            f"Ditemukan beberapa reservasi untuk "
-                            f"router aplikasi '{app}'."
-                        )
-
-                    if matching_reservations:
-                        app_state["campus_port"] = int(
-                            matching_reservations[0]["campus_port"]
-                        )
+        from .router import _sync_router_state
+        _sync_router_state(app_state, router, entry)
 
         state["apps"][app] = app_state
 
@@ -358,8 +321,6 @@ def command_env(app, assignments):
     if not old_replicas:
         raise RuntimeError("Tidak ada replica running.")
 
-    # Simpan desired environment terlebih dahulu.
-    # Jika proses gagal, heal dapat digunakan untuk melanjutkan.
     app_state["env"] = new_env
     persist(state)
 
@@ -380,6 +341,12 @@ def command_env(app, assignments):
         )
 
     replicas = get_running_replica_containers(app_state, token)
+
+    if not replicas:
+        raise RuntimeError(
+            "Tidak ada replica running setelah pembaruan environment."
+        )
+
     ensure_router(app, app_state, token)
     persist(state)
 
@@ -442,7 +409,6 @@ def command_image(app):
     print(app_state.get("image", "unknown"))
 
 
-
 def command_heal(app):
     validate_app_name(app)
 
@@ -458,29 +424,7 @@ def command_heal(app):
             "Pulihkan replica terlebih dahulu."
         )
 
-    router_name = f"{app}-rt"
-    router = container_exists(router_name, token)
-
-    if router is not None and router.get("status") != "running":
-        print(
-            f"Router {router_name} tidak running. "
-            "Menghapus router lama sebelum pemulihan..."
-        )
-
-        from .containers import delete_container
-        delete_container(router_name, token)
-
-    elif router is None:
-        print(
-            f"Router {router_name} tidak ditemukan. "
-            "Membuat router baru..."
-        )
-
-    # ensure_router akan membuat router jika belum ada,
-    # mengambil replica running melalui helper R5,
-    # dan menerapkan konfigurasi melalui router.apply().
     ensure_router(app, app_state, token)
-
     persist(state)
 
     print(f"Router aplikasi '{app}' berhasil dipulihkan.")
@@ -498,6 +442,7 @@ def command_delete(app):
 
     app_state = state["apps"][app]
 
+    # Hapus seluruh replica aplikasi terlebih dahulu.
     for name in list(app_state.get("replicas", [])):
         delete_replica(
             app_state,
@@ -506,13 +451,8 @@ def command_delete(app):
             lambda: persist(state),
         )
 
-    router_name = f"{app}-rt"
-
-    if container_exists(router_name, token):
-        from .containers import delete_container
-        delete_container(router_name, token)
-
-    release_campus_port(app_state, token)
+    # Setelah replica dihapus, hapus router dan reservasi campus port.
+    release_campus_port(app_state, token, app)
 
     del state["apps"][app]
     persist(state)
