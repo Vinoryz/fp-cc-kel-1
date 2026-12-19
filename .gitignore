@@ -1,2 +1,8 @@
 provider/state/
+
+# PaaS runtime state and secrets
+paas/.state/
+paas/.venv/
 __pycache__/
+*.pyc
+.env
