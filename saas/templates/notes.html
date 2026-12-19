@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}{{ user.customer_name }} · Catatan Tim{% endblock %}
+{% block main %}
+<h1>Catatan {{ user.customer_name }}</h1>
+{% for message in get_flashed_messages() %}<p class="error" role="alert">{{ message }}</p>{% endfor %}
+<form class="card" method="post" action="{{ url_for('add_note') }}">
+  <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+  <label>Judul <input name="title" required maxlength="{{ max_title }}"></label>
+  <label>Isi <textarea name="body" maxlength="{{ max_body }}"></textarea></label>
+  <button>Simpan catatan</button>
+</form>
+{% if notes %}
+<ul class="notes">
+  {% for note in notes %}
+  <li>
+    <h2>{{ note.title }}</h2>
+    {% if note.body %}<p>{{ note.body }}</p>{% endif %}
+    <div class="meta">
+      <span>{{ note.created_at|wib }}</span>
+      <form method="post" action="{{ url_for('delete_note', note_id=note.id) }}">
+        <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+        <button class="link danger" aria-label="Hapus catatan {{ note.title }}">Hapus</button>
+      </form>
+    </div>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<p class="muted">Belum ada catatan. Tulis yang pertama di atas.</p>
+{% endif %}
+{% endblock %}
