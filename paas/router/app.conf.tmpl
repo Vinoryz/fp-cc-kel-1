@@ -1,0 +1,24 @@
+# app.conf.tmpl — konfigurasi nginx router <app>-rt (Kelompok 1, R5 Kobe)
+# router.py mengganti penanda SERVERS dengan satu baris "server <alamat>:<host_port> ...;" per replika sehat.
+upstream app_backend {
+{{SERVERS}}
+}
+
+server {
+    listen 80;
+
+    # penghitung request (dibaca scaler Fase 7 dan metering R4)
+    location /nginx_status {
+        stub_status;
+        access_log off;
+    }
+
+    location / {
+        proxy_pass http://app_backend;
+        # replika tidak menjawab dalam 2 detik -> request dipindah ke replika lain
+        proxy_connect_timeout 2s;
+        proxy_next_upstream error timeout http_502 http_503 http_504;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    }
+}
