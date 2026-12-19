@@ -1,0 +1,11 @@
+2026-12-13 10:56:51 uji-d1 tenant=uji mem=256 policy=spread mode=shadow place=hv101 by=builtin plugin=hv101 builtin=hv101
+2026-12-14 11:42:05 ctr-uji-1 tenant=uji mem=1024 policy=spread mode=shadow place=hv401 by=builtin plugin=hv401 builtin=hv401
+2026-12-14 12:17:19 ctr-uji-1 tenant=uji mem=1024 policy=spread mode=shadow place=hv401 by=builtin plugin=hv401 builtin=hv401
+2026-12-14 13:13:56 ctr-uji-1 tenant=uji mem=1024 policy=spread mode=shadow place=hv401 by=builtin plugin=hv401 builtin=hv401
+2026-12-17 06:13:30 punya-consumer-1 tenant=uji mem=256 policy=perlaptop mode=active place=hv201 by=plugin plugin=hv201 builtin=hv201
+2026-12-18 08:48:43 cs-1 tenant=uji mem=256 policy=perlaptop mode=active place=hv201 by=plugin plugin=hv201 builtin=hv201
+2026-12-18 09:47:24 cs-1 tenant=uji mem=256 policy=perlaptop mode=active place=hv201 by=plugin plugin=hv201 builtin=hv201
+2026-12-18 10:11:54 ctr-pelangga-1 tenant=pelanggan1 mem=1024 policy=perlaptop mode=active place=hv202 by=plugin plugin=hv202 builtin=hv402
+2026-12-19 11:26:07 ctr-uji-2 tenant=uji mem=1024 policy=perlaptop mode=active place=hv301 by=plugin plugin=hv301 builtin=hv402
+2026-12-19 11:41:12 ctr-uji-3 tenant=uji mem=1024 policy=perlaptop mode=active place=hv501 by=plugin plugin=hv501 builtin=hv402
+2026-12-19 12:16:04 ctr-uji-2 tenant=uji mem=1024 policy=perlaptop mode=active place=hv301 by=plugin plugin=hv301 builtin=hv402
