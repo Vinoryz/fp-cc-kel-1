@@ -1,0 +1,6 @@
+== Fase 7 R4: request selama load test L6 (16:43:49-16:54:03 WIB, evidence/loadtest-jam.txt)
+klien (ab): 15 run mencatat jumlah, total 452068 request (ab diulang karena timeout)
+aplikasi (/internal/usage, total sejak app dibuat; load test tanpa login = _anonim): evidence/ev-d4-saas-usage.json
+selisih ab vs aplikasi: ab ikut menghitung jawaban error router (502/504) yang tidak sampai ke replika
+penghitung router tidak dipakai: kembali ke 0 setiap scale (router.py versi C)
+catatan meter: sampel tiap 5 menit; ctr-paas-4 (dihapus 16:48) dan saas-9 (16:46-16:48) tidak tercatat di ev-d4-meter-paas.json, lihat scaler.log
