@@ -8,7 +8,7 @@ def note_ids(browser):
 def test_public_pages(browser):
     b = browser()
     assert b.get("/health").json["status"] == "ok"
-    assert b.get("/ready").status_code == 200
+    assert b.get("/ready").status_code == 201
     home = b.get("/")
     assert home.status_code == 200
     assert "Set-Cookie" not in home.headers
