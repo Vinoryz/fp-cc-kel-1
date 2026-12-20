@@ -20,7 +20,7 @@ def container_exists(name, token):
         raise
 
 
-def wait_container(name, token, timeout=300):
+def wait_container(name, token, timeout=1200):
     deadline = time.monotonic() + timeout
 
     while time.monotonic() < deadline:
@@ -70,7 +70,7 @@ def delete_container(name, token):
     if result.get("job"):
         wait_job(result["job"], token)
 
-    deadline = time.monotonic() + 300
+    deadline = time.monotonic() + 1200
 
     while time.monotonic() < deadline:
         if container_exists(name, token) is None:

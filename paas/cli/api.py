@@ -127,7 +127,7 @@ def get_token():
         ) from exc
 
 
-def wait_job(job_id, token, timeout=300):
+def wait_job(job_id, token, timeout=1200):
     deadline = time.monotonic() + timeout
 
     while time.monotonic() < deadline:
