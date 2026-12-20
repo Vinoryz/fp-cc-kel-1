@@ -1,0 +1,3 @@
+deploy iac-coba: unchanged
+unchanged
+http://<lab-pc>:47100
