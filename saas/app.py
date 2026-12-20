@@ -285,6 +285,7 @@ def signup():
         and bool(domain)
         and "@" not in domain
         and not any(character.isspace() for character in email)
+        and all(domain.split("."))
         and any(domain[index] == "." for index in range(1, len(domain) - 1))
     )
     if not name or len(name) > MAX_NAME:
