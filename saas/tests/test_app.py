@@ -1,5 +1,4 @@
 import re
-# test
 
 def note_ids(browser):
     return re.findall(r"/notes/(\d+)/delete", browser.text())
@@ -7,7 +6,7 @@ def note_ids(browser):
 
 def test_public_pages(browser):
     b = browser()
-    assert b.get("/health").json["status"] == "ok"
+    assert b.get("/health").json["status"] == "ok" #test
     assert b.get("/ready").status_code == 200
     home = b.get("/")
     assert home.status_code == 200
