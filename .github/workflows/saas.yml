@@ -71,8 +71,19 @@ jobs:
       - name: Staging - deploy and smoke test (no database)
         run: |
           set -euo pipefail
-          paas delete saas-staging 2>/dev/null || true
-          paas deploy saas-staging $IMAGE:$TAG
+          for attempt in 1 2 3; do
+            paas delete saas-staging 2>/dev/null || true
+            if paas deploy saas-staging "$IMAGE:$TAG"; then
+              break
+            fi
+            if [ "$attempt" -eq 3 ]; then
+              echo "Staging deployment failed after $attempt attempts." >&2
+              exit 1
+            fi
+            delay=$((attempt * 5))
+            echo "Staging deployment failed (attempt $attempt/3); retrying in ${delay}s." >&2
+            sleep "$delay"
+          done
           URL=$(paas url saas-staging | sed "s/<lab-pc>/$LAB/")
           ./saas/smoke.sh --tanpa-db "$URL"
           paas delete saas-staging
