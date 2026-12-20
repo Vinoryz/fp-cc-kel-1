@@ -128,7 +128,7 @@ def _addr(r, port=None):
 def nginx_config(replicas, port=None):
     """Daftar replika -> isi app.conf (failover + stub_status)."""
     addrs = [a for a in (_addr(r, port) for r in replicas) if a]
-    lines = [f"    server {a} max_fails=1 fail_timeout=10s;" for a in addrs]
+    lines = [f"    server {a} max_fails=3 fail_timeout=10s;" for a in addrs]
     if not lines:                                  # nginx menolak upstream kosong
         lines = ["    server 127.0.0.1:9 down;"]
     with open(TEMPLATE) as f:
