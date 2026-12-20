@@ -154,3 +154,12 @@ Only reboot when the team agrees, and preferably with someone in the lab. If the
 | 2026-12-18 | B | Romeo | hv201 and host 2 removed from both lists | — |
 | 2026-12-18 | A | Romeo | rejoined; spoke came back as hv202, Ready | added: re-added laptop gets new spoke names |
 | 2026-12-18 | C | Romeo | tenant rbtest created, admin saw quota, deleted | — |
+## Masalah yang pernah terjadi
+
+| Gejala | Penyebab | Perbaikan |
+| --- | --- | --- |
+| laptop mengirim tapi menerima 0 B (`wg show`); di PC lab host-nya `never`, tanpa endpoint | kunci WireGuard laptop tidak cocok dengan yang dicatat PC lab (bundle lama) | `host export vdc-host-pcN.tar --remote N` lagi, gabung ulang dari folder bersih (prosedur A) |
+| spoke tetap NotReady setelah jaringan laptop pulih | autostart hanya bekerja saat reboot | di laptop: `sudo ./cluster.sh boot` (prosedur D) |
+| laptop yang digabung ulang mendapat nama spoke baru (hv202, bukan hv201) | kit tidak memakai ulang nama | perbarui `host-plan.md` |
+| VM yang dihapus di portal masih muncul di `hubctl vms` | hub butuh waktu menyelesaikan penghapusan | tunggu 1–2 menit; kalau API sudah tidak mengenalnya, `hubctl vm del` lalu catat |
+| VM `*-db1` jatuh di laptop | spoke PC lab penuh | `spoke add 1` di PC lab, hapus VM, jalankan ulang playbook |
