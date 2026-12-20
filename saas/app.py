@@ -275,7 +275,9 @@ def signup():
     if request.method == "GET":
         return render_template("signup.html", form={})
 
-    name, email = field("name"), field("email").lower()
+    name = field("name")
+    raw_email = request.form.get("email", "").replace("\x00", "")
+    email = raw_email.strip().lower()
     password = request.form.get("password", "")
     error = None
     local, separator, domain = email.partition("@")
@@ -283,6 +285,7 @@ def signup():
         bool(separator)
         and bool(local)
         and bool(domain)
+        and raw_email == raw_email.strip()
         and "@" not in domain
         and not any(character.isspace() for character in email)
         and all(domain.split("."))
