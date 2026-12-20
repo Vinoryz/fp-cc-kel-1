@@ -73,3 +73,6 @@
 | 2026-12-19 21:18 | Romeo | cluster.sh list | - |
 | 2026-12-20 11:07 | Romeo | cluster.sh  | - |
 | 2026-12-20 11:08 | Romeo | cluster.sh boot | - |
+| 2026-12-20 12:08 | Romeo | cluster.sh  | - |
+| 2026-12-20 12:08 | Romeo | cluster.sh hubctl vms | - |
+| 2026-12-20 13:44 | Romeo | cluster.sh boot | - |
