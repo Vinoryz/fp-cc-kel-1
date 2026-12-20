@@ -76,3 +76,8 @@
 | 2026-12-20 12:08 | Romeo | cluster.sh  | - |
 | 2026-12-20 12:08 | Romeo | cluster.sh hubctl vms | - |
 | 2026-12-20 13:44 | Romeo | cluster.sh boot | - |
+| 2026-12-20 15:29 | Romeo | cluster.sh hubctl vms | - |
+| 2026-12-20 15:29 | Romeo | cluster.sh hubctl nodes | - |
+| 2026-12-20 15:30 | Romeo | cluster.sh hubctl vms | - |
+| 2026-12-20 15:30 | Romeo | cluster.sh hubctl nodes | - |
+| 2026-12-20 16:04 | Romeo | cluster.sh spoke add 2 | - |

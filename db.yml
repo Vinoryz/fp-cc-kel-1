@@ -70,6 +70,22 @@
       ansible.builtin.debug:
         msg: "postgresql://{{ app_user }}:<.secrets/saas_db_password>@{{ private_ip }}:5432/{{ db_name }}"
 
+    - name: How many tables the SaaS database has
+      ansible.builtin.command: psql -d {{ db_name }} -tAc "SELECT count(*) FROM information_schema.tables WHERE table_schema = 'public'"
+      become_user: postgres
+      register: tables
+      changed_when: false
+      check_mode: false
+
+    - name: The schema file is on paas-db1
+      ansible.builtin.copy: {src: "{{ playbook_dir }}/../../../saas/schema.sql", dest: /tmp/saas-schema.sql, mode: "0644"}
+      when: tables.stdout | int == 0
+
+    - name: The tables are created, once, when the database is new (owned by the SaaS user)
+      ansible.builtin.command: psql -v ON_ERROR_STOP=1 -d {{ db_name }} -c "SET ROLE {{ app_user }}" -f /tmp/saas-schema.sql
+      become_user: postgres
+      when: tables.stdout | int == 0
+
   handlers:
     - name: restart postgresql
       ansible.builtin.service: {name: postgresql, state: restarted}
