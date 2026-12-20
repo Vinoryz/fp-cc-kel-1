@@ -10,8 +10,14 @@
      "kind": "gauge", "per": "hour", "unit": "vCPU-hour", "price": 0.01},
     {"name": "tunnel-hours", "label": "Tunnel-hours", "description": "tiap Cloudflare tunnel yang terbuka",
      "source": "tunnels", "kind": "gauge", "per": "hour", "unit": "tunnel-hour", "price": 0.01},
-    {"name": "app-hours", "label": "PaaS app-hours", "description": "tiap aplikasi PaaS yang router-nya running (Fase 7)",
+    {"name": "app-hours", "label": "PaaS app-hours", "description": "tiap aplikasi PaaS yang router-nya running",
      "source": "command", "command": "VDC_CONTAINERS=http://127.0.0.1:8091 python3 /opt/fp-kel-1/fp-cc-kel-1/provider/meter/paas_apps.py apps",
-     "kind": "gauge", "per": "hour", "unit": "app-hour", "price": 0.005, "enabled": false}
+     "kind": "gauge", "per": "hour", "unit": "app-hour", "price": 0.005},
+    {"name": "app-requests", "label": "PaaS app requests", "description": "request lewat router tiap aplikasi PaaS sejak putaran lalu ($0.01 per 1000)",
+     "source": "command", "command": "VDC_CONTAINERS=http://127.0.0.1:8091 python3 /opt/fp-kel-1/fp-cc-kel-1/provider/meter/paas_requests.py",
+     "kind": "amount", "unit": "request", "price": 0.00001},
+    {"name": "saas-requests", "label": "SaaS requests per pelanggan", "description": "request tiap pelanggan SaaS (harga 0: sudah ditagih lewat app-requests)",
+     "source": "command", "command": "VDC_CONTAINERS=http://127.0.0.1:8091 python3 /opt/fp-kel-1/fp-cc-kel-1/provider/meter/saas_usage.py saas",
+     "kind": "amount", "unit": "request", "price": 0}
   ]
 }
