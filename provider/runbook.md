@@ -154,6 +154,7 @@ Only reboot when the team agrees, and preferably with someone in the lab. If the
 | 2026-12-18 | B | Romeo | hv201 and host 2 removed from both lists | — |
 | 2026-12-18 | A | Romeo | rejoined; spoke came back as hv202, Ready | added: re-added laptop gets new spoke names |
 | 2026-12-18 | C | Romeo | tenant rbtest created, admin saw quota, deleted | — |
+| 2026-12-20 | A | Rayhan | server04 bergabung sebagai host 7 lewat WireGuard; hv701 dan hv702 Ready | tidak ada |
 ## Masalah yang pernah terjadi
 
 | Gejala | Penyebab | Perbaikan |

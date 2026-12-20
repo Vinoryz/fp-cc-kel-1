@@ -7,3 +7,4 @@
 | 2026-12-20 04:15 | Rayhan | curl <lab-pc>:47100/nginx_status | Fase 6 langkah 7b: penghitung request dibaca lewat campus port |
 | 2026-12-20 10:58 | Rayhan | pasang provider/meter + metrics.json di PC lab (tanpa git pull); /etc/vdc-saas-usage.token; restart vdc-meter dan vdc-portal; vdc_meter.py --report --tenant paas | Fase 7 R4: metrik PaaS/SaaS aktif, laporan meter load test |
 | 2026-12-20 12:03 | Rayhan | cadangan meter.db ke /var/backups; data 3 level (meter, add-on) dan ledger (kit usage, hubctl nodes/vms/sched log, vm-rounds) | D4 metering 3 level cocok + data Contribution ledger |
+| 2026-12-20 13:43 | Rayhan | server04: host init 7 --wg <lab-pc>, net-up, mtu-check, spoke add 2, autostart on | runbook A diuji oleh bukan penulis |
