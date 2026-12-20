@@ -278,9 +278,18 @@ def signup():
     name, email = field("name"), field("email").lower()
     password = request.form.get("password", "")
     error = None
+    local, separator, domain = email.partition("@")
+    valid_email = (
+        bool(separator)
+        and bool(local)
+        and bool(domain)
+        and "@" not in domain
+        and not any(character.isspace() for character in email)
+        and any(domain[index] == "." for index in range(1, len(domain) - 1))
+    )
     if not name or len(name) > MAX_NAME:
         error = f"Isi nama organisasi, maksimal {MAX_NAME} karakter."
-    elif len(email) > 254 or not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", email):
+    elif len(email) > 254 or not valid_email:
         error = "Alamat email tidak valid."
     elif not 8 <= len(password) <= 200:
         error = "Password minimal 8 karakter."

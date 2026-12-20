@@ -80,6 +80,8 @@ def test_login_and_logout(browser):
 def test_signup_rejects_bad_input(browser):
     assert browser().signup("", "a@toko.test").status_code == 400
     assert browser().signup("Toko", "bukan-email").status_code == 400
+    for email in ("a@@toko.test", "a@.toko.test", "a@toko.test "):
+        assert browser().signup("Toko", email).status_code == 400
     assert browser().signup("Toko", "a@toko.test", "pendek").status_code == 400
     browser().signup("Toko", "a@toko.test")
     assert browser().signup("Lain", "a@toko.test").status_code == 409
