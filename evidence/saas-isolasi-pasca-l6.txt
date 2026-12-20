@@ -1,0 +1,15 @@
+== 2026-12-20 17:50:10 setelah USAGE_TOKEN (saas-10, saas-11)
+     10 X-Replica: 18835a6741c1
+     10 X-Replica: f4db47f5e875
+OK    TokoA f72d56 mendaftar
+OK    KlinikB f72d56 mendaftar
+OK    sesi tetap berlaku di semua replika
+OK    A melihat catatannya sendiri
+OK    A tidak melihat catatan B
+OK    B melihat catatannya sendiri
+OK    B tidak melihat catatan A
+OK    B ditolak (404) saat menghapus catatan A
+OK    catatan A masih ada
+OK    A bisa menghapus catatannya sendiri
+Replika yang menjawab: 18835a6741c1, f4db47f5e875
+ISOLASI OK

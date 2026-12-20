@@ -75,3 +75,4 @@
 | 2026-12-18 17:59 | Ronaldo | cluster.sh net-down | - |
 | 2026-12-18 18:03 | Ronaldo | cluster.sh host init 3 --wg <lab-pc> | - |
 | 2026-12-18 18:03 | Ronaldo | cluster.sh autostart on | - |
+| 2026-12-20 17:50 | Ronaldo | 6g: log tidak dipantau langsung saat load test; dicek setelahnya: saas-5 (log utuh) tanpa error aplikasi, log saas-rt/saas-4 ter-reset karena VM ctr-paas-1 di-restart. 502/504 berasal dari router (upstream timeout). Pasca USAGE_TOKEN: ISOLASI OK | - |
