@@ -1,1 +1,12 @@
-Error: Aplikasi 'iac-coba' tidak memiliki replica running.
+Membuat container iac-coba-1...
+Job container-create-a07a7ed6fb3a: started
+Job container-create-a07a7ed6fb3a: finished
+Replica iac-coba-1 running (host: ctr-paas-1)
+Aplikasi 'iac-coba' berhasil di-deploy.
+URL: http://<lab-pc>:47101
+Membuat container iac-coba-2...
+Job container-create-dba58dac2129: started
+Job container-create-dba58dac2129: finished
+Replica iac-coba-2 running (host: ctr-paas-2)
+Scale 'iac-coba' selesai: 2 replica running.
+http://<lab-pc>:47101
