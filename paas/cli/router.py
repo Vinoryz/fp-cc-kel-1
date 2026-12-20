@@ -40,14 +40,17 @@ def _sync_router_state(app_state, router, entry):
             app_state["campus_port"] = int(campus_port)
 
 
-def ensure_router(app, app_state, token):
+def ensure_router(app, app_state, token, replicas=None):
     """
     Memastikan router aplikasi tersedia dan konfigurasi upstream
-    sesuai dengan replica running.
+    sesuai dengan replica yang ditentukan.
+
+    Jika replicas tidak diberikan, gunakan seluruh replica running.
     """
     r5 = _get_r5_router_module()
 
-    replicas = r5.replicas_of(app, token)
+    if replicas is None:
+        replicas = r5.replicas_of(app, token)
 
     if not replicas:
         raise RuntimeError(
@@ -77,6 +80,7 @@ def ensure_router(app, app_state, token):
     _sync_router_state(app_state, router, entry)
 
     return router
+
 
 def release_campus_port(app_state, token, app):
     """

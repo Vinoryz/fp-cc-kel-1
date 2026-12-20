@@ -151,10 +151,6 @@ def reconstruct_state(state, token):
 
 def load_or_reconstruct_state(token):
     state = load_state()
-
-    if state["apps"]:
-        return state
-
     return reconstruct_state(state, token)
 
 
@@ -174,46 +170,137 @@ def command_deploy(app, image):
     validate_app_name(app)
 
     token = get_token()
-    state = load_state()
+    state = load_or_reconstruct_state(token)
 
-    if app in state["apps"]:
+    # Deploy aplikasi baru.
+    if app not in state["apps"]:
+        app_state = new_app_state(image)
+        state["apps"][app] = app_state
+        persist(state)
+
+        try:
+            create_replica(
+                app, app_state, token, lambda: persist(state)
+            )
+
+            replicas = get_running_replica_containers(app_state, token)
+            if not replicas:
+                raise RuntimeError("Tidak ada replica running setelah deploy.")
+
+            ensure_router(app, app_state, token)
+            persist(state)
+
+            print(f"Aplikasi '{app}' berhasil di-deploy.")
+            print(f"URL: http://<lab-pc>:{app_state['campus_port']}")
+        except Exception:
+            print("Deploy belum selesai. State dipertahankan untuk pemulihan.")
+            raise
+        return
+
+    # Deploy ulang aplikasi yang sudah ada.
+    app_state = state["apps"][app]
+    old_replicas = get_running_replica_containers(app_state, token)
+
+    if not old_replicas:
         raise RuntimeError(
-            f"Aplikasi '{app}' sudah terdaftar. "
-            "Gunakan scale untuk mengubah jumlah replica."
+            f"Aplikasi '{app}' tidak memiliki replica running."
         )
 
-    app_state = new_app_state(image)
-    state["apps"][app] = app_state
+    old_image = app_state.get("image")
+
+    # Image sama: tidak perlu melakukan deploy ulang.
+    if old_image == image:
+        print("unchanged")
+        return
+
+    old_names = [replica["name"] for replica in old_replicas]
+    replica_count = len(old_replicas)
+
+    new_names = []
+    new_replicas = []
+    router_switched = False
+
+    app_state["image"] = image
     persist(state)
 
     try:
-        create_replica(
+        # 1. Buat replica baru dan tunggu sampai running.
+        for _ in range(replica_count):
+            previous_count = len(app_state.get("replicas", []))
+
+            container = create_replica(
+                app, app_state, token, lambda: persist(state)
+            )
+
+            created_names = app_state.get("replicas", [])[previous_count:]
+
+            new_names.extend(created_names)
+            new_replicas.append(container)
+
+        if len(new_replicas) != replica_count:
+            raise RuntimeError(
+                "Jumlah replica baru tidak sesuai dengan replica lama."
+            )
+
+        # 2. Alihkan router hanya ke replica baru.
+        ensure_router(
             app,
             app_state,
             token,
-            lambda: persist(state),
+            replicas=new_replicas,
         )
+        router_switched = True
 
-        replicas = get_running_replica_containers(app_state, token)
-
-        if not replicas:
-            raise RuntimeError(
-                "Replica berhasil dibuat tetapi tidak ditemukan "
-                "dalam kondisi running."
+        # 3. Hapus replica lama setelah router berhasil dialihkan.
+        for name in old_names:
+            delete_replica(
+                app_state,
+                name,
+                token,
+                lambda: persist(state),
             )
 
-        ensure_router(app, app_state, token)
         persist(state)
 
-        print(f"Aplikasi '{app}' berhasil di-deploy.")
-        print(f"URL: http://<lab-pc>:{app_state['campus_port']}")
-
     except Exception:
-        print(
-            "Deploy belum selesai. State dipertahankan agar "
-            "proses pemulihan dapat dilakukan dengan heal."
-        )
+        if not router_switched:
+            # Router belum berhasil dialihkan.
+            # Pertahankan replica lama dan bersihkan replica baru.
+            for name in reversed(new_names):
+                try:
+                    delete_replica(
+                        app_state,
+                        name,
+                        token,
+                        lambda: persist(state),
+                    )
+                except Exception:
+                    pass
+
+            app_state["image"] = old_image
+            persist(state)
+
+            try:
+                ensure_router(app, app_state, token)
+            except Exception:
+                print(
+                    "Peringatan: Router perlu dipulihkan "
+                    "dengan perintah heal."
+                )
+        else:
+            # Router sudah menggunakan replica baru.
+            # Jangan hapus replica baru jika penghapusan replica lama gagal.
+            print(
+                "Rolling update belum selesai. Router sudah menggunakan "
+                "replica baru; state dipertahankan untuk pemulihan."
+            )
+
         raise
+
+    print(
+        f"Rolling update '{app}' berhasil: "
+        f"{old_image} -> {image} ({replica_count} replica)."
+    )
 
 
 def command_scale(app, count):
