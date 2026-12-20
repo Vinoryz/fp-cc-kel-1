@@ -1,0 +1,5 @@
+# paas/iac/db/requirements.yml
+# ~/vdc-ci/bin/ansible-galaxy collection install -r requirements.yml
+collections:
+  - name: community.general      # apk, doas
+  - name: community.postgresql   # postgresql_set, postgresql_pg_hba, postgresql_user, postgresql_db

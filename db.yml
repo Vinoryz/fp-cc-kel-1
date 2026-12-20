@@ -1,0 +1,77 @@
+# paas/iac/db/db.yml - paas-db1 runs PostgreSQL with the SaaS database and its user.
+# Same pattern as iac-lab ex3-db-web/declarative/mysql.yml. Run it twice: the second run reports changed=0.
+
+- name: PostgreSQL on paas-db1
+  hosts: db
+  become: true
+  gather_facts: false
+  vars_files: [vars.yml]
+  vars:
+    tenant_cidr: "{{ tenant_hosts | replace('%', '0/24') }}"   # 10.<vni>.20.% -> 10.<vni>.20.0/24
+  tasks:
+    - name: SSH answers (a new VM needs a minute)
+      ansible.builtin.wait_for_connection: {timeout: 300}
+
+    - name: MariaDB from the first try is stopped and stays off
+      ansible.builtin.service: {name: mariadb, state: stopped, enabled: false}
+      failed_when: false
+
+    - name: PostgreSQL is installed (psycopg2 for Ansible's postgresql modules)
+      community.general.apk:
+        name: [postgresql, py3-psycopg2]
+        update_cache: true
+
+    - name: Is there a database cluster yet?
+      ansible.builtin.find: {paths: /var/lib/postgresql, patterns: PG_VERSION, recurse: true, depth: 3}
+      register: pgver
+      check_mode: false
+
+    - name: The database cluster exists
+      ansible.builtin.command: /etc/init.d/postgresql setup
+      when: pgver.matched == 0
+
+    - name: PostgreSQL runs, now and after a reboot
+      ansible.builtin.service: {name: postgresql, state: started, enabled: true}
+
+    - name: Where pg_hba.conf is
+      ansible.builtin.command: psql -tAc 'SHOW hba_file'
+      become_user: postgres
+      register: hba
+      changed_when: false
+      check_mode: false
+
+    - name: PostgreSQL listens on every address of the VM
+      community.postgresql.postgresql_set: {name: listen_addresses, value: "*"}
+      become_user: postgres
+      notify: restart postgresql
+
+    - name: The SaaS user may log in from the tenant subnet only, with a password
+      community.postgresql.postgresql_pg_hba:
+        dest: "{{ hba.stdout }}"
+        contype: host
+        users: "{{ app_user }}"
+        databases: "{{ db_name }}"
+        source: "{{ tenant_cidr }}"
+        method: scram-sha-256
+      notify: reload postgresql
+
+    - name: The SaaS user exists
+      community.postgresql.postgresql_user:
+        name: "{{ app_user }}"
+        password: "{{ app_password }}"
+      become_user: postgres
+      no_log: true
+
+    - name: The SaaS database exists, owned by the SaaS user
+      community.postgresql.postgresql_db: {name: "{{ db_name }}", owner: "{{ app_user }}"}
+      become_user: postgres
+
+    - name: The DATABASE_URL for the SaaS (the password itself stays in .secrets/)
+      ansible.builtin.debug:
+        msg: "postgresql://{{ app_user }}:<.secrets/saas_db_password>@{{ private_ip }}:5432/{{ db_name }}"
+
+  handlers:
+    - name: restart postgresql
+      ansible.builtin.service: {name: postgresql, state: restarted}
+    - name: reload postgresql
+      ansible.builtin.service: {name: postgresql, state: reloaded}

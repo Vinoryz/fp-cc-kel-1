@@ -2,23 +2,6 @@
   from cryptography.hazmat.primitives.asymmetric.dsa import (
 [WARNING]: No inventory was parsed, only implicit localhost is available
 [WARNING]: provided hosts list is empty, only localhost is available. Note that the implicit localhost does not match 'all'
-[WARNING]: Deprecation warnings can be disabled by setting `deprecation_warnings=False` in ansible.cfg.
-[DEPRECATION WARNING]: community.mysql.mysql_db has been deprecated. Use ansible.mysql.mysql_db instead. This feature will be removed from collection 'community.mysql' version 6.0.0.
-Origin: /home/vinoryz/Kuliah/cc/fp-cc-kel-1/paas/iac/db/db.yml:43:7
-
-41
-42     - name: The SaaS database exists
-43       community.mysql.mysql_db:
-         ^ column 7
-
-[DEPRECATION WARNING]: community.mysql.mysql_user has been deprecated. Use ansible.mysql.mysql_user instead. This feature will be removed from collection 'community.mysql' version 6.0.0.
-Origin: /home/vinoryz/Kuliah/cc/fp-cc-kel-1/paas/iac/db/db.yml:49:7
-
-47
-48     - name: The SaaS user may do everything in its own database, from the tenant subnet only
-49       community.mysql.mysql_user:
-         ^ column 7
-
 
 PLAY [VMs, SSH key and campus port] ********************************************
 
@@ -81,39 +64,51 @@ ok: [localhost]
 TASK [Where to look] ***********************************************************
 skipping: [localhost]
 
-PLAY [MariaDB on paas-db1] *****************************************************
+PLAY [PostgreSQL on paas-db1] **************************************************
 
 TASK [SSH answers (a new VM needs a minute)] ***********************************
 ok: [paas-db1]
 
-TASK [MariaDB is installed (PyMySQL for Ansible's mysql modules)] **************
+TASK [MariaDB from the first try is stopped and stays off] *********************
 ok: [paas-db1]
 
-TASK [The system tables exist] *************************************************
+TASK [PostgreSQL is installed (psycopg2 for Ansible's postgresql modules)] *****
 ok: [paas-db1]
 
-TASK [MariaDB accepts network connections (Alpine ships it local only)] ********
+TASK [Is there a database cluster yet?] ****************************************
 ok: [paas-db1]
 
-TASK [MariaDB listens on every address of the VM] ******************************
+TASK [The database cluster exists] *********************************************
+skipping: [paas-db1]
+
+TASK [PostgreSQL runs, now and after a reboot] *********************************
 ok: [paas-db1]
 
-TASK [MariaDB runs, now and after a reboot] ************************************
+TASK [Where pg_hba.conf is] ****************************************************
+[WARNING]: Using world-readable permissions for temporary files Ansible needs to create when becoming an unprivileged user. This may be insecure. For information on securing this, see https://docs.ansible.com/ansible-core/2.21/playbook_guide/playbooks_privilege_escalation.html#risks-of-becoming-an-unprivileged-user
 ok: [paas-db1]
 
-TASK [The SaaS database exists] ************************************************
-[WARNING]: MariaDB has been detected: its support will be dropped in 6.0.0. For MariaDB automation, please use the ansible.mariadb collection instead.
+TASK [What PostgreSQL listens on now] ******************************************
 ok: [paas-db1]
 
-TASK [The SaaS user may do everything in its own database, from the tenant subnet only] ***
+TASK [PostgreSQL listens on every address of the VM] ***************************
+skipping: [paas-db1]
+
+TASK [The SaaS user may log in from the tenant subnet only, with a password] ***
+ok: [paas-db1]
+
+TASK [The SaaS user exists] ****************************************************
+ok: [paas-db1]
+
+TASK [The SaaS database exists, owned by the SaaS user] ************************
 ok: [paas-db1]
 
 TASK [The DATABASE_URL for the SaaS (the password itself stays in .secrets/)] ***
 ok: [paas-db1] => {
-    "msg": "mysql://saas:<.secrets/saas_db_password>@<ip>:3306/saas"
+    "msg": "postgresql://saas:<.secrets/saas_db_password>@<ip>:5432/saas"
 }
 
 PLAY RECAP *********************************************************************
 localhost                  : ok=12   changed=0    unreachable=0    failed=0    skipped=7    rescued=0    ignored=0   
-paas-db1                   : ok=9    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+paas-db1                   : ok=11   changed=0    unreachable=0    failed=0    skipped=2    rescued=0    ignored=0   
 

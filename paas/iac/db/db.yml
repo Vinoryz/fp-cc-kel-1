@@ -1,64 +1,85 @@
-# paas/iac/db/db.yml - paas-db1 runs MariaDB with the SaaS database and its user.
-# Adapted from iac-lab ex3-db-web/declarative/mysql.yml. Run it twice: the second run reports changed=0.
-
-- name: MariaDB on paas-db1
+# paas/iac/db/db.yml - paas-db1 runs PostgreSQL with the SaaS database and its user.
+# Same pattern as iac-lab ex3 mysql.yml. Run it twice: the second run reports changed=0.
+- name: PostgreSQL on paas-db1
   hosts: db
   become: true
   gather_facts: false
   vars_files: [vars.yml]
+  vars:
+    tenant_cidr: "{{ tenant_hosts | replace('%', '0/24') }}"
+    ansible_shell_allow_world_readable_temp: true
   tasks:
     - name: SSH answers (a new VM needs a minute)
       ansible.builtin.wait_for_connection: {timeout: 300}
 
-    - name: MariaDB is installed (PyMySQL for Ansible's mysql modules)
+    - name: MariaDB from the first try is stopped and stays off
+      ansible.builtin.service: {name: mariadb, state: stopped, enabled: false}
+      failed_when: false
+
+    - name: PostgreSQL is installed (psycopg2 for Ansible's postgresql modules)
       community.general.apk:
-        name: [mariadb, mariadb-client, py3-pymysql]
+        name: [postgresql, py3-psycopg2]
         update_cache: true
 
-    - name: The system tables exist
-      ansible.builtin.command: /etc/init.d/mariadb setup
-      args:
-        creates: /var/lib/mysql/mysql
+    - name: Is there a database cluster yet?
+      ansible.builtin.find: {paths: /var/lib/postgresql, patterns: PG_VERSION, recurse: true, depth: 3}
+      register: pgver
+      check_mode: false
 
-    - name: MariaDB accepts network connections (Alpine ships it local only)
-      ansible.builtin.lineinfile:
-        path: /etc/my.cnf.d/mariadb-server.cnf
-        regexp: '^skip-networking'
-        line: '#skip-networking'
-      notify: restart mariadb
+    - name: The database cluster exists
+      ansible.builtin.command: /etc/init.d/postgresql setup
+      when: pgver.matched == 0
 
-    - name: MariaDB listens on every address of the VM
-      ansible.builtin.copy:
-        dest: /etc/my.cnf.d/zz-network.cnf
-        content: |
-          [mysqld]
-          bind-address=0.0.0.0
-        mode: "0644"
-      notify: restart mariadb
+    - name: PostgreSQL runs, now and after a reboot
+      ansible.builtin.service: {name: postgresql, state: started, enabled: true}
 
-    - name: MariaDB runs, now and after a reboot
-      ansible.builtin.service: {name: mariadb, state: started, enabled: true}
+    - name: Where pg_hba.conf is
+      ansible.builtin.command: psql -tAc 'SHOW hba_file'
+      become_user: postgres
+      register: hba
+      changed_when: false
+      check_mode: false
 
-    - name: The SaaS database exists
-      community.mysql.mysql_db:
-        name: "{{ db_name }}"
-        login_user: root
-        login_unix_socket: /run/mysqld/mysqld.sock
+    - name: What PostgreSQL listens on now
+      ansible.builtin.command: psql -tAc 'SHOW listen_addresses'
+      become_user: postgres
+      register: listen
+      changed_when: false
+      check_mode: false
 
-    - name: The SaaS user may do everything in its own database, from the tenant subnet only
-      community.mysql.mysql_user:
-        login_user: root
-        login_unix_socket: /run/mysqld/mysqld.sock
+    - name: PostgreSQL listens on every address of the VM
+      ansible.builtin.command: psql -c "ALTER SYSTEM SET listen_addresses = '*'"
+      become_user: postgres
+      when: listen.stdout != '*'
+      notify: restart postgresql
+
+    - name: The SaaS user may log in from the tenant subnet only, with a password
+      community.postgresql.postgresql_pg_hba:
+        dest: "{{ hba.stdout }}"
+        contype: host
+        users: "{{ app_user }}"
+        databases: "{{ db_name }}"
+        source: "{{ tenant_cidr }}"
+        method: scram-sha-256
+      notify: reload postgresql
+
+    - name: The SaaS user exists
+      community.postgresql.postgresql_user:
         name: "{{ app_user }}"
-        host: "{{ tenant_hosts }}"
         password: "{{ app_password }}"
-        priv: "{{ db_name }}.*:ALL"
+      become_user: postgres
       no_log: true
+
+    - name: The SaaS database exists, owned by the SaaS user
+      community.postgresql.postgresql_db: {name: "{{ db_name }}", owner: "{{ app_user }}"}
+      become_user: postgres
 
     - name: The DATABASE_URL for the SaaS (the password itself stays in .secrets/)
       ansible.builtin.debug:
-        msg: "mysql://{{ app_user }}:<.secrets/saas_db_password>@{{ private_ip }}:3306/{{ db_name }}"
+        msg: "postgresql://{{ app_user }}:<.secrets/saas_db_password>@{{ private_ip }}:5432/{{ db_name }}"
 
   handlers:
-    - name: restart mariadb
-      ansible.builtin.service: {name: mariadb, state: restarted}
+    - name: restart postgresql
+      ansible.builtin.service: {name: postgresql, state: restarted}
+    - name: reload postgresql
+      ansible.builtin.service: {name: postgresql, state: reloaded}
