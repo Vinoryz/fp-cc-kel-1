@@ -5,6 +5,6 @@ set -euo pipefail
 APP=$1; IMAGE=$2; N=$3
 REPO="$(cd "$(dirname "$0")/../.." && pwd)"
 paas() { PYTHONPATH="$REPO${PYTHONPATH:+:$PYTHONPATH}" python3 -m paas.cli.paas "$@"; }
-paas deploy "$APP" "$IMAGE"
-paas scale "$APP" "$N"
+paas deploy "$APP" "$IMAGE"      # 'unchanged' if the app already runs this image
+paas scale "$APP" "$N"           # 'unchanged' if the count is the same
 paas url "$APP"
