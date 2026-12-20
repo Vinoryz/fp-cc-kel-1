@@ -1,0 +1,19 @@
+vm,tenant,node,mesin,periode,vm_hours,biaya_usd,dipakai_oleh
+ctr-paas-1,paas,hv101,PC lab,20 Des,6.53,0.1307,PaaS/SaaS (bersama)
+ctr-paas-1,paas,hv201,Laptop 2,20 Des,1.72,0.0343,PaaS/SaaS (bersama)
+ctr-paas-2,paas,hv402,Laptop 4,20 Des,7.83,0.1567,PaaS/SaaS (bersama)
+ctr-paas-3,paas,hv301,Laptop 3,20 Des,0.57,0.0113,PaaS/SaaS (bersama)
+ctr-paas-3,paas,hv501,Laptop 5,20 Des,4.85,0.0971,PaaS/SaaS (bersama)
+ctr-paas-4,paas,hv501,Laptop 5,20 Des,0.51,0.0102,PaaS/SaaS (bersama)
+ctr-paas-4,paas,hv601,Laptop 6,20 Des,3.24,0.0648,PaaS/SaaS (bersama)
+paas-db1,paas,hv102,PC lab,20 Des,3.19,0.0319,PaaS/SaaS (bersama)
+paas-db1,paas,hv502,Laptop 5,20 Des,1.06,0.0106,PaaS/SaaS (bersama)
+ctr-pelangga-1,pelanggan1,hv202,Laptop 2,18 Des,2.92,0.0583,Rayhan
+cs-1,uji,hv201,Laptop 2,18 Des,1.17,0.0058,Davin
+ctr-uji-1,uji,hv401,Laptop 4,19 Des,1.75,0.0350,Rafi
+ctr-uji-1,uji,hv401,Laptop 4,20 Des,5.25,0.1050,Naruto
+ctr-uji-1,uji,hv401,Laptop 4,sebelum meter (14-16 Des),1.50,0.0300,Naruto
+ctr-uji-2,uji,hv301,Laptop 3,19 Des,1.18,0.0237,Rafi
+ctr-uji-2,uji,hv502,Laptop 5,20 Des,0.15,0.0030,Naruto
+punya-consumer-1,uji,hv201,Laptop 2,17 Des,0.17,0.0008,Davin
+uji-d1,uji,hv101,PC lab,sebelum meter (13 Des),0.25,0.0013,Davin
