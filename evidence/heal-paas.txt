@@ -1,0 +1,7 @@
+== 8b 2026-12-20T05:32:25Z heal: notes-rt dihapus lalu paas heal notes
+-- setelah DELETE notes-rt, sebelum heal: 000 000 000 000 000
+replika  notes-1      running   ctr-paas-1  <ip>:20000
+router   notes-rt     running   ctr-paas-1  <lab-pc>:47100
+http://<lab-pc>:47100
+-- 10x curl :47100
+200 200 200 200 200 200 200 200 200 200 
