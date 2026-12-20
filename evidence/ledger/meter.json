@@ -1,0 +1,530 @@
+{
+  "since": "2026-12-01T00:00:00Z",
+  "until": "2026-12-20T11:46:11Z",
+  "lines": [
+    {
+      "metric": "app-hours",
+      "label": "PaaS app-hours",
+      "unit": "app-hour",
+      "tenant": "paas",
+      "vm": "app:saas",
+      "quantity": 0.9167,
+      "cost": 0.0046
+    },
+    {
+      "metric": "app-requests",
+      "label": "PaaS app requests",
+      "unit": "request",
+      "tenant": "paas",
+      "vm": "app:saas",
+      "quantity": 108.0,
+      "cost": 0.0011
+    },
+    {
+      "metric": "container-vcpu",
+      "label": "Container vCPU-hours",
+      "unit": "vCPU-hour",
+      "tenant": "paas",
+      "vm": "ctr:iac-coba-1",
+      "quantity": 0.0417,
+      "cost": 0.0004
+    },
+    {
+      "metric": "container-vcpu",
+      "label": "Container vCPU-hours",
+      "unit": "vCPU-hour",
+      "tenant": "paas",
+      "vm": "ctr:iac-coba-2",
+      "quantity": 0.0417,
+      "cost": 0.0004
+    },
+    {
+      "metric": "container-vcpu",
+      "label": "Container vCPU-hours",
+      "unit": "vCPU-hour",
+      "tenant": "paas",
+      "vm": "ctr:notes-1",
+      "quantity": 0.7917,
+      "cost": 0.0079
+    },
+    {
+      "metric": "container-vcpu",
+      "label": "Container vCPU-hours",
+      "unit": "vCPU-hour",
+      "tenant": "paas",
+      "vm": "ctr:notes-3",
+      "quantity": 0.0833,
+      "cost": 0.0008
+    },
+    {
+      "metric": "container-vcpu",
+      "label": "Container vCPU-hours",
+      "unit": "vCPU-hour",
+      "tenant": "paas",
+      "vm": "ctr:notes-rt",
+      "quantity": 0.375,
+      "cost": 0.0038
+    },
+    {
+      "metric": "container-vcpu",
+      "label": "Container vCPU-hours",
+      "unit": "vCPU-hour",
+      "tenant": "paas",
+      "vm": "ctr:r3-test-2",
+      "quantity": 0.0833,
+      "cost": 0.0008
+    },
+    {
+      "metric": "container-vcpu",
+      "label": "Container vCPU-hours",
+      "unit": "vCPU-hour",
+      "tenant": "paas",
+      "vm": "ctr:r3-test-3",
+      "quantity": 0.0417,
+      "cost": 0.0004
+    },
+    {
+      "metric": "container-vcpu",
+      "label": "Container vCPU-hours",
+      "unit": "vCPU-hour",
+      "tenant": "paas",
+      "vm": "ctr:r3-test-4",
+      "quantity": 0.0833,
+      "cost": 0.0008
+    },
+    {
+      "metric": "container-vcpu",
+      "label": "Container vCPU-hours",
+      "unit": "vCPU-hour",
+      "tenant": "paas",
+      "vm": "ctr:r3-test-5",
+      "quantity": 0.125,
+      "cost": 0.0012
+    },
+    {
+      "metric": "container-vcpu",
+      "label": "Container vCPU-hours",
+      "unit": "vCPU-hour",
+      "tenant": "paas",
+      "vm": "ctr:r3-test-6",
+      "quantity": 0.125,
+      "cost": 0.0012
+    },
+    {
+      "metric": "container-vcpu",
+      "label": "Container vCPU-hours",
+      "unit": "vCPU-hour",
+      "tenant": "paas",
+      "vm": "ctr:r3-test-7",
+      "quantity": 0.125,
+      "cost": 0.0012
+    },
+    {
+      "metric": "container-vcpu",
+      "label": "Container vCPU-hours",
+      "unit": "vCPU-hour",
+      "tenant": "paas",
+      "vm": "ctr:r3-test-rt",
+      "quantity": 0.1042,
+      "cost": 0.001
+    },
+    {
+      "metric": "container-vcpu",
+      "label": "Container vCPU-hours",
+      "unit": "vCPU-hour",
+      "tenant": "paas",
+      "vm": "ctr:saas-1",
+      "quantity": 0.4167,
+      "cost": 0.0042
+    },
+    {
+      "metric": "container-vcpu",
+      "label": "Container vCPU-hours",
+      "unit": "vCPU-hour",
+      "tenant": "paas",
+      "vm": "ctr:saas-10",
+      "quantity": 0.4167,
+      "cost": 0.0042
+    },
+    {
+      "metric": "container-vcpu",
+      "label": "Container vCPU-hours",
+      "unit": "vCPU-hour",
+      "tenant": "paas",
+      "vm": "ctr:saas-11",
+      "quantity": 0.4167,
+      "cost": 0.0042
+    },
+    {
+      "metric": "container-vcpu",
+      "label": "Container vCPU-hours",
+      "unit": "vCPU-hour",
+      "tenant": "paas",
+      "vm": "ctr:saas-12",
+      "quantity": 0.125,
+      "cost": 0.0012
+    },
+    {
+      "metric": "container-vcpu",
+      "label": "Container vCPU-hours",
+      "unit": "vCPU-hour",
+      "tenant": "paas",
+      "vm": "ctr:saas-13",
+      "quantity": 0.125,
+      "cost": 0.0012
+    },
+    {
+      "metric": "container-vcpu",
+      "label": "Container vCPU-hours",
+      "unit": "vCPU-hour",
+      "tenant": "paas",
+      "vm": "ctr:saas-14",
+      "quantity": 0.1667,
+      "cost": 0.0017
+    },
+    {
+      "metric": "container-vcpu",
+      "label": "Container vCPU-hours",
+      "unit": "vCPU-hour",
+      "tenant": "paas",
+      "vm": "ctr:saas-15",
+      "quantity": 0.125,
+      "cost": 0.0012
+    },
+    {
+      "metric": "container-vcpu",
+      "label": "Container vCPU-hours",
+      "unit": "vCPU-hour",
+      "tenant": "paas",
+      "vm": "ctr:saas-2",
+      "quantity": 0.4167,
+      "cost": 0.0042
+    },
+    {
+      "metric": "container-vcpu",
+      "label": "Container vCPU-hours",
+      "unit": "vCPU-hour",
+      "tenant": "paas",
+      "vm": "ctr:saas-3",
+      "quantity": 0.4167,
+      "cost": 0.0042
+    },
+    {
+      "metric": "container-vcpu",
+      "label": "Container vCPU-hours",
+      "unit": "vCPU-hour",
+      "tenant": "paas",
+      "vm": "ctr:saas-4",
+      "quantity": 0.5417,
+      "cost": 0.0054
+    },
+    {
+      "metric": "container-vcpu",
+      "label": "Container vCPU-hours",
+      "unit": "vCPU-hour",
+      "tenant": "paas",
+      "vm": "ctr:saas-5",
+      "quantity": 0.8333,
+      "cost": 0.0083
+    },
+    {
+      "metric": "container-vcpu",
+      "label": "Container vCPU-hours",
+      "unit": "vCPU-hour",
+      "tenant": "paas",
+      "vm": "ctr:saas-6",
+      "quantity": 0.0833,
+      "cost": 0.0008
+    },
+    {
+      "metric": "container-vcpu",
+      "label": "Container vCPU-hours",
+      "unit": "vCPU-hour",
+      "tenant": "paas",
+      "vm": "ctr:saas-7",
+      "quantity": 0.25,
+      "cost": 0.0025
+    },
+    {
+      "metric": "container-vcpu",
+      "label": "Container vCPU-hours",
+      "unit": "vCPU-hour",
+      "tenant": "paas",
+      "vm": "ctr:saas-8",
+      "quantity": 0.0833,
+      "cost": 0.0008
+    },
+    {
+      "metric": "container-vcpu",
+      "label": "Container vCPU-hours",
+      "unit": "vCPU-hour",
+      "tenant": "paas",
+      "vm": "ctr:saas-rt",
+      "quantity": 1.125,
+      "cost": 0.0112
+    },
+    {
+      "metric": "container-vcpu",
+      "label": "Container vCPU-hours",
+      "unit": "vCPU-hour",
+      "tenant": "pelanggan1",
+      "vm": "ctr:web",
+      "quantity": 23.2917,
+      "cost": 0.2329
+    },
+    {
+      "metric": "container-vcpu",
+      "label": "Container vCPU-hours",
+      "unit": "vCPU-hour",
+      "tenant": "uji",
+      "vm": "ctr:coba-1",
+      "quantity": 0.2917,
+      "cost": 0.0029
+    },
+    {
+      "metric": "container-vcpu",
+      "label": "Container vCPU-hours",
+      "unit": "vCPU-hour",
+      "tenant": "uji",
+      "vm": "ctr:coba-2",
+      "quantity": 0.2083,
+      "cost": 0.0021
+    },
+    {
+      "metric": "container-vcpu",
+      "label": "Container vCPU-hours",
+      "unit": "vCPU-hour",
+      "tenant": "uji",
+      "vm": "ctr:coba-rt",
+      "quantity": 0.125,
+      "cost": 0.0013
+    },
+    {
+      "metric": "container-vcpu",
+      "label": "Container vCPU-hours",
+      "unit": "vCPU-hour",
+      "tenant": "uji",
+      "vm": "ctr:saas-coba",
+      "quantity": 0.0417,
+      "cost": 0.0004
+    },
+    {
+      "metric": "container-vcpu",
+      "label": "Container vCPU-hours",
+      "unit": "vCPU-hour",
+      "tenant": "uji",
+      "vm": "ctr:web1",
+      "quantity": 60.25,
+      "cost": 0.6025
+    },
+    {
+      "metric": "saas-requests",
+      "label": "SaaS requests per pelanggan",
+      "unit": "request",
+      "tenant": "paas",
+      "vm": "saas:_anonim",
+      "quantity": 71.0,
+      "cost": 0.0
+    },
+    {
+      "metric": "saas-requests",
+      "label": "SaaS requests per pelanggan",
+      "unit": "request",
+      "tenant": "paas",
+      "vm": "saas:klinikb-f72d56",
+      "quantity": 12.0,
+      "cost": 0.0
+    },
+    {
+      "metric": "saas-requests",
+      "label": "SaaS requests per pelanggan",
+      "unit": "request",
+      "tenant": "paas",
+      "vm": "saas:organisasikedua",
+      "quantity": 3.0,
+      "cost": 0.0
+    },
+    {
+      "metric": "saas-requests",
+      "label": "SaaS requests per pelanggan",
+      "unit": "request",
+      "tenant": "paas",
+      "vm": "saas:organisasikedua-74f09c",
+      "quantity": 1.0,
+      "cost": 0.0
+    },
+    {
+      "metric": "saas-requests",
+      "label": "SaaS requests per pelanggan",
+      "unit": "request",
+      "tenant": "paas",
+      "vm": "saas:organisasipertama",
+      "quantity": 1.0,
+      "cost": 0.0
+    },
+    {
+      "metric": "saas-requests",
+      "label": "SaaS requests per pelanggan",
+      "unit": "request",
+      "tenant": "paas",
+      "vm": "saas:tokoa-f72d56",
+      "quantity": 14.0,
+      "cost": 0.0
+    },
+    {
+      "metric": "vm-hours",
+      "label": "VM-hours",
+      "unit": "VM-hour",
+      "tenant": "paas",
+      "vm": "ctr-paas-1",
+      "quantity": 8.4167,
+      "cost": 0.0
+    },
+    {
+      "metric": "vm-hours",
+      "label": "VM-hours",
+      "unit": "VM-hour",
+      "tenant": "paas",
+      "vm": "ctr-paas-2",
+      "quantity": 7.9167,
+      "cost": 0.0
+    },
+    {
+      "metric": "vm-hours",
+      "label": "VM-hours",
+      "unit": "VM-hour",
+      "tenant": "paas",
+      "vm": "ctr-paas-3",
+      "quantity": 5.5833,
+      "cost": 0.0
+    },
+    {
+      "metric": "vm-hours",
+      "label": "VM-hours",
+      "unit": "VM-hour",
+      "tenant": "paas",
+      "vm": "ctr-paas-4",
+      "quantity": 3.6667,
+      "cost": 0.0
+    },
+    {
+      "metric": "vm-hours",
+      "label": "VM-hours",
+      "unit": "VM-hour",
+      "tenant": "paas",
+      "vm": "paas-db1",
+      "quantity": 4.3333,
+      "cost": 0.0
+    },
+    {
+      "metric": "vm-hours",
+      "label": "VM-hours",
+      "unit": "VM-hour",
+      "tenant": "pelanggan1",
+      "vm": "ctr-pelangga-1",
+      "quantity": 2.9167,
+      "cost": 0.0
+    },
+    {
+      "metric": "vm-hours",
+      "label": "VM-hours",
+      "unit": "VM-hour",
+      "tenant": "uji",
+      "vm": "cs-1",
+      "quantity": 0.6667,
+      "cost": 0.0
+    },
+    {
+      "metric": "vm-hours",
+      "label": "VM-hours",
+      "unit": "VM-hour",
+      "tenant": "uji",
+      "vm": "ctr-uji-1",
+      "quantity": 7.0,
+      "cost": 0.0
+    },
+    {
+      "metric": "vm-hours",
+      "label": "VM-hours",
+      "unit": "VM-hour",
+      "tenant": "uji",
+      "vm": "ctr-uji-2",
+      "quantity": 1.5,
+      "cost": 0.0
+    },
+    {
+      "metric": "vm-hours",
+      "label": "VM-hours",
+      "unit": "VM-hour",
+      "tenant": "uji",
+      "vm": "punya-consumer-1",
+      "quantity": 0.1667,
+      "cost": 0.0
+    }
+  ],
+  "metrics": [
+    {
+      "metric": "app-hours",
+      "label": "PaaS app-hours",
+      "unit": "app-hour",
+      "quantity": 0.9167,
+      "cost": 0.0046
+    },
+    {
+      "metric": "app-requests",
+      "label": "PaaS app requests",
+      "unit": "request",
+      "quantity": 108.0,
+      "cost": 0.0011
+    },
+    {
+      "metric": "container-vcpu",
+      "label": "Container vCPU-hours",
+      "unit": "vCPU-hour",
+      "quantity": 91.7708,
+      "cost": 0.9177
+    },
+    {
+      "metric": "saas-requests",
+      "label": "SaaS requests per pelanggan",
+      "unit": "request",
+      "quantity": 102.0,
+      "cost": 0.0
+    },
+    {
+      "metric": "vm-hours",
+      "label": "VM-hours",
+      "unit": "VM-hour",
+      "quantity": 42.1667,
+      "cost": 0.0
+    }
+  ],
+  "days": [
+    {
+      "date": "2026-12-15",
+      "cost": 0.0812
+    },
+    {
+      "date": "2026-12-16",
+      "cost": 0.1196
+    },
+    {
+      "date": "2026-12-17",
+      "cost": 0.12
+    },
+    {
+      "date": "2026-12-18",
+      "cost": 0.1863
+    },
+    {
+      "date": "2026-12-19",
+      "cost": 0.2154
+    },
+    {
+      "date": "2026-12-20",
+      "cost": 0.2009
+    }
+  ],
+  "total_cost": 0.9234,
+  "rate_per_hour": 0.0275
+}

@@ -1,0 +1,5 @@
+Sat Dec 19 10:01:22 PM WIB 2026
+image ghcr.io/afelallaric/saas:1, container saas-coba
+/health 200
+/ 200
+SMOKE OK

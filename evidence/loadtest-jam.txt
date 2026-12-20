@@ -1,0 +1,2 @@
+load test mulai 2026-12-20 16:43:49 | server: Sun, 20 Dec 2026 09:27:51 GMT
+load test selesai 2026-12-20 16:54:03 | server: Sun, 20 Dec 2026 09:38:05 GMT

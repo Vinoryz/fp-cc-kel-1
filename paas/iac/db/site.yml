@@ -1,0 +1,6 @@
+# paas/iac/db/site.yml - the SaaS database, all of it. Run it as often as you like:
+# the second run reports changed=0.
+#   ansible-playbook site.yml
+
+- import_playbook: vms.yml      # copied unchanged from iac-lab ex3: key, VMs, inventory
+- import_playbook: db.yml       # paas-db1 runs MariaDB with database saas and user saas

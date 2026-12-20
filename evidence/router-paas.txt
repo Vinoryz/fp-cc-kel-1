@@ -1,0 +1,22 @@
+== 6b 2026-12-20T04:14:52Z router paas: 2 replika
+replika  notes-1      running   ctr-paas-1  <ip>:20000
+replika  notes-3      running   ctr-paas-2  <ip>:20000
+router   notes-rt     running   ctr-paas-1  <lab-pc>:47100
+-- 20x curl :47100
+200 200 200 200 200 200 200 200 200 200 200 200 200 200 200 200 200 200 200 200 
+-- nginx_status
+Active connections: 1 
+server accepts handled requests
+ 43 43 43 
+Reading: 0 Writing: 1 Waiting: 0 
+-- request per replika (log response:)
+notes-1: 21
+notes-3: 19
+
+== 6d 2026-12-20T04:16:08Z setelah paas scale notes 1
+replika  notes-1      running   ctr-paas-1  <ip>:20000
+router   notes-rt     running   ctr-paas-1  <lab-pc>:47100
+-- 10x curl :47100
+200 200 200 200 200 200 200 200 200 200 
+APP                  IMAGE                               REPLICAS   PORT     ROUTER    
+notes                crccheck/hello-world                         1 47100    running   

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block main %}
+<h1>Catatan bersama untuk satu organisasi</h1>
+<p class="lead">Daftarkan organisasimu, lalu simpan catatan di satu tempat. Setiap organisasi hanya bisa melihat catatannya sendiri.</p>
+<p class="actions">
+  {% if user %}
+    <a class="button" href="{{ url_for('notes') }}">Buka catatan</a>
+  {% else %}
+    <a class="button" href="{{ url_for('signup') }}">Daftar</a>
+    <a class="button plain" href="{{ url_for('login') }}">Masuk</a>
+  {% endif %}
+</p>
+{% endblock %}

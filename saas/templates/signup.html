@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Daftar · Catatan Tim{% endblock %}
+{% block main %}
+<h1>Daftar</h1>
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+<form class="card narrow" method="post">
+  <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+  <label>Nama organisasi <input name="name" required maxlength="{{ max_name }}" autocomplete="organization" value="{{ form.name }}"></label>
+  <label>Email <input type="email" name="email" required maxlength="254" autocomplete="email" value="{{ form.email }}"></label>
+  <label>Password (minimal 8 karakter) <input type="password" name="password" required minlength="8" maxlength="200" autocomplete="new-password"></label>
+  <button>Daftar</button>
+</form>
+<p class="muted">Sudah punya akun? <a href="{{ url_for('login') }}">Masuk</a></p>
+{% endblock %}

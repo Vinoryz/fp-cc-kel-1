@@ -34,6 +34,9 @@ Satu container host menggunakan satu VM flavor medium.
 | Container vCPU | $0.01 per vCPU per jam (0.5 vCPU = $0.005/jam) | 
 | Cloudflare tunnel | $0.01 per tunnel per jam | 
 | VM-hours (dicatat meter) | $0 (sudah ditagih per flavor) |
+| PaaS app-hours | $0.005 per aplikasi per jam (aplikasi yang router-nya running) |
+| PaaS request | $0.01 per 1000 request lewat router aplikasi |
+| Request per pelanggan SaaS | $0 (sudah ditagih lewat PaaS request; untuk tagihan SaaS ke pelanggannya) |
 Tagihan dihitung setiap 5 menit, hanya untuk yang sedang running.
 
 ## 5. Cara mulai (untuk pelanggan) 

@@ -1,0 +1,20 @@
+# paas/iac/db/vars.yml - the desired state of the SaaS database, in one place.
+# Adapted from iac-lab ex3-db-web/declarative/vars.yml. Every play reads this file.
+
+ssh_public_key: "{{ lookup('env', 'HOME') }}/.ssh/id_ed25519.pub"
+
+vms:                                   # these VMs exist and run
+  - {name: paas-db1, flavor: small, image: alpine, group: db}   # *-db1: the perlaptop scheduler puts it on host 1 (lab PC)
+
+campus_ports: []                       # the database is never opened to campus
+
+db_name: saas
+app_user: saas                         # the SaaS replicas log in with this user
+
+# password: made on the first run, kept in paas/iac/.secrets/ (not in Git);
+# VDC_SECRETS_DIR puts it elsewhere (the CI runner keeps it outside its work folder)
+secrets: "{{ lookup('env', 'VDC_SECRETS_DIR') or (playbook_dir + '/../.secrets') }}"
+app_password: "{{ lookup('ansible.builtin.password', secrets + '/saas_db_password', chars=['ascii_letters', 'digits'], length=24) }}"
+
+# the cloud API, from the environment as for vdc.py
+vdc_api: "{{ lookup('env', 'VDC_API') | regex_replace('/$', '') }}"

@@ -1,0 +1,9 @@
+== Fase 6 langkah 7b: penghitung request router notes, 2026-12-20 11:15:00 +0700
+cara 1: GET http://<lab-pc>:47100/nginx_status (tanpa login)
+Active connections: 1 
+server accepts handled requests
+ 27 27 27 
+Reading: 0 Writing: 1 Waiting: 0 
+sebelum 15, sesudah 10 request 26, selisih 11 (10 request + 1 pembacaan)
+cara 2 (exec) tidak dipakai: router.py versi C tanpa exec
+penghitung kembali ke 0 setiap paas scale/heal (router dibuat ulang); metering memakai selisih

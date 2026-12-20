@@ -1,0 +1,76 @@
+16:41:39 mulai: app=saas mode=total up>100.0 x2 down<20.0 x4 replika 2-4 interval 15s csv=evidence/scaling.csv
+16:41:39 rps=0.0 metrik=0.0 replika=2 host=4 naik=0/2 turun=1/4
+16:41:55 rps=0.1 metrik=0.1 replika=2 host=4 naik=0/2 turun=2/4
+16:42:10 rps=0.1 metrik=0.1 replika=2 host=4 naik=0/2 turun=3/4
+16:42:25 rps=0.1 metrik=0.1 replika=2 host=4 naik=0/2 turun=4/4
+16:42:40 rps=0.1 metrik=0.1 replika=2 host=4 naik=0/2 turun=5/4
+16:42:56 rps=0.1 metrik=0.1 replika=2 host=4 naik=0/2 turun=6/4
+16:43:11 rps=0.1 metrik=0.1 replika=2 host=4 naik=0/2 turun=7/4
+16:43:26 rps=0.1 metrik=0.1 replika=2 host=4 naik=0/2 turun=8/4
+16:43:41 rps=0.1 metrik=0.1 replika=2 host=4 naik=0/2 turun=9/4
+16:43:57 rps=0.1 metrik=0.1 replika=2 host=4 naik=0/2 turun=10/4
+16:44:12 rps=305.7 metrik=305.7 replika=2 host=4 naik=1/2 turun=0/4
+16:44:27 rps=352.2 metrik=352.2 replika=2 host=4 naik=2/2 turun=0/4
+16:44:27 jalankan: paas scale saas 3
+Error: Gagal menyiapkan router 'saas': saas-rt error: ctr-paas-1: Run 'docker run --help' for more information
+Membuat container saas-8...
+Job container-create-06d6676022c4: started
+Job container-create-06d6676022c4: finished
+Replica saas-8 running (host: ctr-paas-3)
+16:44:45 NAIK ke 3 replika (GAGAL)
+16:45:00 rps=73.3 metrik=73.3 replika=3 host=4 naik=0/2 turun=0/4
+16:45:26 ERROR baca: tidak bisa membaca http://<lab-pc>:47100/nginx_status: <urlopen error timed out>
+16:45:51 ERROR baca: tidak bisa membaca http://<lab-pc>:47100/nginx_status: <urlopen error timed out>
+16:46:06 rps=166.9 metrik=166.9 replika=3 host=4 naik=1/2 turun=0/4
+16:46:21 rps=305.9 metrik=305.9 replika=3 host=4 naik=2/2 turun=0/4
+16:46:21 jalankan: paas scale saas 4
+Membuat container saas-9...
+Job container-create-9e31491b741f: started
+Job container-create-9e31491b741f: finished
+Replica saas-9 running (host: ctr-paas-4)
+Scale 'saas' selesai: 4 replica running.
+16:46:34 NAIK ke 4 replika
+16:46:49 rps=0.0 metrik=0.0 replika=4 host=4 naik=0/2 turun=1/4
+16:47:04 rps=45.7 metrik=45.7 replika=4 host=4 naik=0/2 turun=0/4
+16:47:19 rps=5.1 metrik=5.1 replika=4 host=4 naik=0/2 turun=1/4
+16:47:38 rps=8.5 metrik=8.5 replika=4 host=4 naik=0/2 turun=2/4
+16:47:58 rps=1.1 metrik=1.1 replika=4 host=4 naik=0/2 turun=3/4
+16:48:13 rps=0.1 metrik=0.1 replika=4 host=4 naik=0/2 turun=4/4
+16:48:13 jalankan: paas scale saas 3
+Menghapus container saas-9...
+Job container-delete-a65d3a75a146: started
+Job container-delete-a65d3a75a146: finished
+Scale 'saas' selesai: 3 replica running.
+16:48:32 TURUN ke 3 replika
+16:48:32 jalankan provider/scale-down.sh
+== scale-down  — 2026-12-20 16:48:32
+   host saat ini: 4   sisakan minimal: 1   umur minimal: 10m
+   pertahankan ctr-paas-1: status=ready, 2 container, 0 stack
+   pertahankan ctr-paas-2: status=ready, 1 container, 0 stack
+   pertahankan ctr-paas-3: status=ready, 1 container, 0 stack
+   hapus ctr-paas-4: OK (HTTP 202)
+== selesai: dihapus 1 host, tersisa 3 host
+16:48:47 rps=0.0 metrik=0.0 replika=3 host=3 naik=0/2 turun=1/4
+16:49:02 rps=458.3 metrik=458.3 replika=3 host=3 naik=1/2 turun=0/4
+16:49:28 ERROR baca: tidak bisa membaca http://<lab-pc>:47100/nginx_status: <urlopen error timed out>
+16:49:43 rps=3.0 metrik=3.0 replika=3 host=3 naik=0/2 turun=1/4
+16:49:58 rps=14.4 metrik=14.4 replika=3 host=3 naik=0/2 turun=2/4
+16:50:13 rps=0.1 metrik=0.1 replika=3 host=3 naik=0/2 turun=3/4
+16:50:29 rps=1.3 metrik=1.3 replika=3 host=3 naik=0/2 turun=4/4
+16:50:29 jalankan: paas scale saas 2
+Menghapus container saas-8...
+Job container-delete-66c4cd293778: started
+Job container-delete-66c4cd293778: finished
+Scale 'saas' selesai: 2 replica running.
+16:50:41 TURUN ke 2 replika
+16:50:41 jalankan provider/scale-down.sh
+== scale-down  — 2026-12-20 16:50:41
+   host saat ini: 3   sisakan minimal: 1   umur minimal: 10m
+   pertahankan ctr-paas-1: status=ready, 2 container, 0 stack
+   pertahankan ctr-paas-2: status=ready, 1 container, 0 stack
+   hapus ctr-paas-3: OK (HTTP 202)
+== selesai: dihapus 1 host, tersisa 2 host
+16:50:56 rps=0.0 metrik=0.0 replika=2 host=2 naik=0/2 turun=1/4
+16:51:21 ERROR baca: tidak bisa membaca http://<lab-pc>:47100/nginx_status: <urlopen error timed out>
+16:51:47 ERROR baca: tidak bisa membaca http://<lab-pc>:47100/nginx_status: <urlopen error timed out>
+16:52:12 ERROR baca: tidak bisa membaca http://<lab-pc>:47100/nginx_status: <urlopen error timed out>

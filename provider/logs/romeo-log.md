@@ -65,3 +65,40 @@
 | 2026-12-18 17:16 | Romeo | cluster.sh vms | - |
 | 2026-12-18 17:16 | Romeo | cluster.sh hubctl vms | - |
 | 2026-12-18 17:24 | Romeo | cluster.sh hubctl nodes | - |
+| 2026-12-19 20:39 | Romeo | cluster.sh list | - |
+| 2026-12-19 20:39 | Romeo | cluster.sh boot | - |
+| 2026-12-19 20:39 | Romeo | cluster.sh list | - |
+| 2026-12-19 20:40 | Romeo | cluster.sh list | - |
+| 2026-12-19 20:49 | Romeo | cluster.sh list | - |
+| 2026-12-19 21:18 | Romeo | cluster.sh list | - |
+| 2026-12-20 11:07 | Romeo | cluster.sh  | - |
+| 2026-12-20 11:08 | Romeo | cluster.sh boot | - |
+| 2026-12-20 12:08 | Romeo | cluster.sh  | - |
+| 2026-12-20 12:08 | Romeo | cluster.sh hubctl vms | - |
+| 2026-12-20 13:44 | Romeo | cluster.sh boot | - |
+| 2026-12-20 15:29 | Romeo | cluster.sh hubctl vms | - |
+| 2026-12-20 15:29 | Romeo | cluster.sh hubctl nodes | - |
+| 2026-12-20 15:30 | Romeo | cluster.sh hubctl vms | - |
+| 2026-12-20 15:30 | Romeo | cluster.sh hubctl nodes | - |
+| 2026-12-20 16:04 | Romeo | cluster.sh spoke add 2 | - |
+| 2026-12-20 16:38 | Romeo | cluster.sh hubctl nodes | - |
+| 2026-12-20 16:38 | Romeo | cluster.sh host remote list | - |
+| 2026-12-20 16:50 | Romeo | cluster.sh rm hv101 | PC lab hanya hub + paas-db1 (hv102), hemat RAM |
+| 2026-12-20 16:50 | Romeo | cluster.sh hubctl nodes | - |
+| 2026-12-20 16:51 | Romeo | cluster.sh rm hv101 | PC lab hanya hub + paas-db1 (hv102), hemat RAM |
+| 2026-12-20 16:51 | Romeo | cluster.sh hubctl nodes | - |
+| 2026-12-20 16:52 | Romeo | cluster.sh rm hv101 | PC lab hanya hub + paas-db1 (hv102), hemat RAM |
+| 2026-12-20 16:52 | Romeo | cluster.sh hubctl nodes | - |
+| 2026-12-20 16:56 | Romeo | cluster.sh rm hv101 | PC lab hanya hub + paas-db1 (hv102), hemat RAM |
+| 2026-12-20 16:56 | Romeo | cluster.sh hubctl nodes | - |
+| 2026-12-20 16:56 | Romeo | cluster.sh rm hv 101 | - |
+| 2026-12-20 16:56 | Romeo | cluster.sh rm hv101 | - |
+| 2026-12-20 16:56 | Romeo | cluster.sh hubctl nodes | - |
+| 2026-12-20 16:56 | Romeo | cluster.sh rm hv101 | PC lab hanya hub + paas-db1 (hv102), hemat RAM |
+| 2026-12-20 16:56 | Romeo | cluster.sh hubctl nodes | - |
+| 2026-12-20 16:59 | Romeo | cluster.sh rm hv101 | PC lab hanya hub + paas-db1 (hv102), hemat RAM |
+| 2026-12-20 16:59 | Romeo | cluster.sh hubctl nodes | - |
+| 2026-12-20 17:03 | Romeo | cluster.sh hubctl nodes | - |
+| 2026-12-20 17:07 | Romeo | cluster.sh hubctl nodes | - |
+| 2026-12-20 17:07 | Romeo | cluster.sh hubctl vms | - |
+| 2026-12-20 18:50 | Romeo | cluster.sh hubctl nodes | - |

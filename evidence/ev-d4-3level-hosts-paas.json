@@ -1,0 +1,43 @@
+[
+  {
+    "name": "ctr-paas-1",
+    "flavor": "medium",
+    "vcpus": 2,
+    "mem_mb": 1024,
+    "status": "ready",
+    "created": "2026-12-20T09:59:57Z",
+    "containers": [
+      "saas-14",
+      "saas-rt"
+    ]
+  },
+  {
+    "name": "ctr-paas-2",
+    "flavor": "medium",
+    "vcpus": 2,
+    "mem_mb": 1024,
+    "status": "ready",
+    "created": "2026-12-20T03:51:06Z",
+    "containers": [
+      "saas-15"
+    ]
+  },
+  {
+    "name": "ctr-paas-3",
+    "flavor": "medium",
+    "vcpus": 2,
+    "mem_mb": 1024,
+    "status": "ready",
+    "created": "2026-12-20T11:11:50Z",
+    "containers": []
+  },
+  {
+    "name": "ctr-paas-4",
+    "flavor": "medium",
+    "vcpus": 2,
+    "mem_mb": 1024,
+    "status": "ready",
+    "created": "2026-12-20T11:14:06Z",
+    "containers": []
+  }
+]

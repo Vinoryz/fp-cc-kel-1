@@ -1,0 +1,12 @@
+OK    TokoA 1503c8 mendaftar
+OK    KlinikB 1503c8 mendaftar
+OK    sesi tetap berlaku di semua replika
+OK    A melihat catatannya sendiri
+OK    A tidak melihat catatan B
+OK    B melihat catatannya sendiri
+OK    B tidak melihat catatan A
+OK    B ditolak (404) saat menghapus catatan A
+OK    catatan A masih ada
+OK    A bisa menghapus catatannya sendiri
+Replika yang menjawab: 76c7d8447b73, f253ee09b61b
+ISOLASI OK
