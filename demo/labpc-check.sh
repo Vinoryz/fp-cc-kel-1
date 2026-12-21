@@ -6,7 +6,7 @@
 # and enough free spoke RAM for a new container host. Read-only: changes nothing.
 set -uo pipefail
 KIT="${KIT:-/opt/fp-kel-1/cloud2023/vdc-cluster}"
-c() { sudo "$KIT/cluster.sh" "$@"; }
+c() { sudo "$KIT/cluster.sh" "$@" | tr -d '\r'; }   # hubctl prints CRLF line ends on some commands
 
 fails=0; warns=0
 ok()   { printf '  \033[32mOK  \033[0m %s\n' "$*"; }

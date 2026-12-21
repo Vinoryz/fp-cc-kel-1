@@ -103,3 +103,8 @@
 | 2026-12-20 17:07 | Romeo | cluster.sh hubctl vms | - |
 | 2026-12-20 18:50 | Romeo | cluster.sh hubctl nodes | - |
 | 2026-12-20 19:58 | Romeo | cluster.sh boot | - |
+| 2026-12-21 08:03 | Romeo | cluster.sh hubctl | - |
+| 2026-12-21 08:03 | Romeo | cluster.sh boot | - |
+| 2026-12-21 08:03 | Romeo | cluster.sh autostart on | - |
+| 2026-12-21 08:14 | Romeo | cluster.sh hubctl | - |
+| 2026-12-21 08:15 | Romeo | cluster.sh hubctl nodes | - |
