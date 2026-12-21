@@ -4,6 +4,12 @@
 | 2026-12-13 15:03 | Kobe | cluster.sh net-up | tunnel WireGuard + br-under laptop-6 |
 | 2026-12-13 15:04 | Kobe | cluster.sh spoke add 2 | spoke hv601 hv602 |
 | 2026-12-13 15:05 | Kobe | cluster.sh autostart on | laptop-6 pulih sendiri setelah reboot |
+| 2026-12-16 12:20 | Kobe | cluster.sh sched install /home/kel-1-rafi/perlaptop.sh | pasang plug-in perlaptop |
+| 2026-12-16 12:24 | Kobe | cluster.sh hubctl tenant set uji policy perlaptop | coba perlaptop di tenant uji (shadow) |
+| 2026-12-16 12:57 | Kobe | sed cluster.conf SCHED_DEFAULT=perlaptop | perlaptop jadi default |
+| 2026-12-16 12:57 | Kobe | cluster.sh update hub | terapkan SCHED_DEFAULT=perlaptop ke hub |
+| 2026-12-16 12:57 | Kobe | cluster.sh sched mode active | scheduler benar-benar menempatkan VM |
+| 2026-12-16 12:58 | Kobe | systemctl: vdc-containers --max-hosts 6 | batas container host per tenant |
 | 2026-12-19 18:21 | Kobe | PUT quota uji 4/8/4096/40 (paas tetap 8/16/8192/100) | Fase 6 uji router, izin Davin |
 | 2026-12-20 10:00 | Kobe | Fase 6 L6: router paas dari PC kampus, LB notes-1/notes-3 21/19, scale 2->1 (router-paas.txt) | - |
 | 2026-12-20 12:20 | Kobe | Fase 6 L8: sebaran 3 host (hv101/hv402/hv501), heal router di port 47100 tetap | - |
